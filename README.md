@@ -207,6 +207,7 @@ control de acceso por rol, filtros, dashboard, reportes y trazabilidad.
 - [Arquitectura y decisiones de diseño](docs/arquitectura.md)
 - [API REST: endpoints, códigos HTTP y permisos](docs/api.md)
 - [Plan y evidencias de pruebas](docs/pruebas.md)
+- [Despliegue en la web con hosting gratuito (Render + Oracle Cloud)](docs/despliegue.md)
 - [Material para la sustentación](docs/presentacion/)
 
 ---

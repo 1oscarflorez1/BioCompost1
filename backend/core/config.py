@@ -9,7 +9,13 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
-load_dotenv(BACKEND_DIR.parent / ".env")  # .env en la raíz del repositorio
+RAIZ_PROYECTO = BACKEND_DIR.parent
+
+# ARCHIVO_ENV permite usar otro archivo de variables, por ejemplo .env.nube
+# para cargar los datos en la base de Oracle Cloud desde este computador.
+if os.getenv("ARCHIVO_ENV"):
+    load_dotenv(RAIZ_PROYECTO / os.environ["ARCHIVO_ENV"], override=True)
+load_dotenv(RAIZ_PROYECTO / ".env")  # .env en la raíz del repositorio
 load_dotenv(BACKEND_DIR / ".env")  # alternativa: .env dentro de backend/
 
 
@@ -26,6 +32,13 @@ def _requerida(nombre: str) -> str:
 DB_USER = _requerida("DB_USER")
 DB_PASSWORD = _requerida("DB_PASSWORD")
 DB_DSN = os.getenv("DB_DSN", "localhost:1521/FREEPDB1")
+
+# Solo para Oracle Autonomous Database (nube): carpeta del wallet y su contraseña.
+# En local (Docker) se dejan vacías.
+DB_WALLET_DIR = os.getenv("DB_WALLET_DIR")
+if DB_WALLET_DIR and not Path(DB_WALLET_DIR).is_absolute():
+    DB_WALLET_DIR = str(RAIZ_PROYECTO / DB_WALLET_DIR)
+DB_WALLET_PASSWORD = os.getenv("DB_WALLET_PASSWORD")
 
 # Seguridad (JWT)
 JWT_SECRET = _requerida("JWT_SECRET")

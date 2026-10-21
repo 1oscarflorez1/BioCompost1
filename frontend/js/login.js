@@ -32,6 +32,11 @@ formulario.addEventListener('submit', async (evento) => {
   const boton = document.getElementById('btnIngresar');
   boton.disabled = true;
   boton.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Validando...';
+  // En el hosting gratuito el servidor se "duerme" sin uso; la primera petición puede tardar
+  const avisoLento = setTimeout(
+    () => mostrarAviso('Activando el servidor en la nube. La primera vez puede tardar hasta un minuto...', 'info'),
+    4000
+  );
   try {
     const respuesta = await Api.post('/auth/login', {
       correo: formulario.correo.value.trim(),
@@ -43,5 +48,7 @@ formulario.addEventListener('submit', async (evento) => {
     mostrarAviso(error.message, error.estado === 0 ? 'warning' : 'danger');
     boton.disabled = false;
     boton.innerHTML = '<i class="bi bi-box-arrow-in-right me-1"></i>Ingresar';
+  } finally {
+    clearTimeout(avisoLento);
   }
 });

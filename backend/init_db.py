@@ -13,6 +13,7 @@ from pathlib import Path
 import oracledb
 
 from core import config
+from database.connection import parametros_conexion
 
 CARPETA_SQL = Path(__file__).resolve().parent.parent / "database"
 SCRIPTS = ["01_tables.sql", "02_constraints.sql", "03_data.sql"]
@@ -48,7 +49,7 @@ def leer_sentencias(ruta: Path) -> list[str]:
 
 def main():
     print(f"Conectando a Oracle ({config.DB_DSN}) con el usuario {config.DB_USER}...")
-    with oracledb.connect(user=config.DB_USER, password=config.DB_PASSWORD, dsn=config.DB_DSN) as conexion:
+    with oracledb.connect(**parametros_conexion()) as conexion:
         cursor = conexion.cursor()
         for nombre in SCRIPTS:
             sentencias = leer_sentencias(CARPETA_SQL / nombre)

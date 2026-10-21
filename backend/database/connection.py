@@ -13,18 +13,23 @@ from core import config
 _pool = None
 
 
+def parametros_conexion() -> dict:
+    """Datos de conexión. En la nube (Oracle Autonomous Database) se agrega el wallet."""
+    parametros = {"user": config.DB_USER, "password": config.DB_PASSWORD, "dsn": config.DB_DSN}
+    if config.DB_WALLET_DIR:
+        parametros.update(
+            config_dir=config.DB_WALLET_DIR,
+            wallet_location=config.DB_WALLET_DIR,
+            wallet_password=config.DB_WALLET_PASSWORD,
+        )
+    return parametros
+
+
 def iniciar_pool():
     """Crea el pool de conexiones (se llama al arrancar la API)."""
     global _pool
     if _pool is None:
-        _pool = oracledb.create_pool(
-            user=config.DB_USER,
-            password=config.DB_PASSWORD,
-            dsn=config.DB_DSN,
-            min=1,
-            max=5,
-            increment=1,
-        )
+        _pool = oracledb.create_pool(**parametros_conexion(), min=1, max=5, increment=1)
     return _pool
 
 

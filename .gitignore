@@ -21,3 +21,7 @@ Thumbs.db
 
 # Archivo de configuracion local de Claude Code
 CLAUDE.md
+
+# Credenciales de Oracle Cloud (despliegue): nunca subir
+.env.nube
+wallet/

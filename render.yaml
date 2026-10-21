@@ -1,0 +1,41 @@
+# Despliegue en Render (https://render.com) con el plan gratuito.
+# Render lee este archivo ("Blueprint") y crea los dos servicios:
+#   biocompost-api -> backend FastAPI   (https://biocompost-api.onrender.com)
+#   biocompost-web -> frontend estático (https://biocompost-web.onrender.com)
+# Los valores con "sync: false" son secretos: Render los pide al crear el Blueprint.
+# El wallet de Oracle Cloud se sube aparte como "Secret Files" (ver docs/despliegue.md).
+services:
+  - type: web
+    name: biocompost-api
+    runtime: python
+    plan: free
+    region: virginia
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: DB_USER
+        value: biocompost
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_DSN
+        sync: false
+      - key: DB_WALLET_DIR
+        value: /etc/secrets
+      - key: DB_WALLET_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRE_MINUTES
+        value: "480"
+      - key: CORS_ORIGINS
+        value: https://biocompost-web.onrender.com
+
+  - type: web
+    name: biocompost-web
+    runtime: static
+    buildCommand: echo "Sitio estatico, no requiere compilacion"
+    staticPublishPath: ./frontend
