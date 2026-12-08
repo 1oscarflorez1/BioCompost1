@@ -15,6 +15,10 @@ Ejemplo:
 
 Todas las cuentas creadas en una misma ejecución reciben la misma contraseña temporal.
 Si una cuenta ya existe en Firebase, se informa y no se modifica.
+
+Contraseña olvidada: la contraseña no se guarda en ningún lado. Para poner una nueva a
+cuentas que ya existen, agregue --restablecer:
+    python scripts/crear_cuentas_firebase.py --restablecer admin@biocompost.com
 """
 import sys
 from getpass import getpass
@@ -61,9 +65,11 @@ def buscar_usuarios(correos: list[str]) -> list[dict]:
 
 
 def main() -> int:
-    correos = [c.strip() for c in sys.argv[1:] if c.strip()]
+    argumentos = [a.strip() for a in sys.argv[1:] if a.strip()]
+    restablecer = "--restablecer" in argumentos
+    correos = [a for a in argumentos if a != "--restablecer"]
     if not correos:
-        print("Uso: python scripts/crear_cuentas_firebase.py correo1 correo2 ...")
+        print("Uso: python scripts/crear_cuentas_firebase.py [--restablecer] correo1 correo2 ...")
         return 1
 
     try:
@@ -98,12 +104,23 @@ def main() -> int:
             print(f"  + {usuario['correo']}: cuenta creada ({usuario['nombre']}).")
             creadas += 1
         except auth.EmailAlreadyExistsError:
-            print(f"  = {usuario['correo']}: ya existe en Firebase; no se modifica.")
+            if not restablecer:
+                print(f"  = {usuario['correo']}: ya existe en Firebase; no se modifica "
+                      "(use --restablecer para ponerle esta contraseña).")
+                continue
+            try:
+                existente = auth.get_user_by_email(usuario["correo"], app=app)
+                auth.update_user(existente.uid, password=contrasena, email_verified=True, app=app)
+                print(f"  * {usuario['correo']}: contraseña restablecida ({usuario['nombre']}).")
+                creadas += 1
+            except Exception as error:
+                print(f"  ! {usuario['correo']}: no se pudo restablecer la contraseña ({error}).")
+                fallidas += 1
         except Exception as error:  # por ejemplo, contraseña rechazada o sin conexión
             print(f"  ! {usuario['correo']}: no se pudo crear la cuenta ({error}).")
             fallidas += 1
 
-    print(f"\nListo: {creadas} cuenta(s) creada(s), {fallidas} con error.")
+    print(f"\nListo: {creadas} cuenta(s) creada(s) o restablecida(s), {fallidas} con error.")
     print("Entregue la contraseña temporal a cada persona por un medio privado.")
     return 1 if fallidas else 0
 
