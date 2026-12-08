@@ -1,0 +1,19 @@
+# Android Studio / Gradle
+.gradle/
+build/
+app/build/
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+.kotlin/
+
+# Configuración local de cada computador (ruta del SDK, URL de pruebas): nunca subir
+local.properties
+
+# Firmas y artefactos de release
+*.jks
+*.keystore
+*.apk
+*.aab

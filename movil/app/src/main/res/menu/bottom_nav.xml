@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Barra de navegación inferior. IMPORTANTE: el id de cada ítem es IGUAL al id del destino
+    en res/navigation/nav_graph.xml; así NavigationUI sabe a qué pantalla ir al tocarlo.
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/dashboardFragment"
+        android:icon="@drawable/ic_inicio"
+        android:title="@string/nav_inicio" />
+
+    <item
+        android:id="@+id/recoleccionesFragment"
+        android:icon="@drawable/ic_recolecciones"
+        android:title="@string/nav_recolecciones" />
+
+    <item
+        android:id="@+id/pilasFragment"
+        android:icon="@drawable/ic_pilas"
+        android:title="@string/nav_pilas" />
+
+    <item
+        android:id="@+id/lotesFragment"
+        android:icon="@drawable/ic_lotes"
+        android:title="@string/nav_lotes" />
+
+    <item
+        android:id="@+id/reportesFragment"
+        android:icon="@drawable/ic_reportes"
+        android:title="@string/nav_reportes" />
+
+</menu>

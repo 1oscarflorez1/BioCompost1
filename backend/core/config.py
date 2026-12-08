@@ -45,6 +45,16 @@ JWT_SECRET = _requerida("JWT_SECRET")
 JWT_ALGORITHM = "HS256"
 JWT_EXPIRE_MINUTES = int(os.getenv("JWT_EXPIRE_MINUTES", "480"))
 
+# Firebase: inicio de sesión de la app móvil (POST /api/auth/firebase).
+# Ambas variables son opcionales: sin ellas la API funciona igual y esa ruta responde 503.
+# - FIREBASE_CREDENTIALS_FILE: ruta al JSON de la cuenta de servicio (service account) de Firebase.
+#   Si es relativa, se toma desde la raíz del repositorio (igual que DB_WALLET_DIR).
+# - FIREBASE_CREDENTIALS: el contenido de ese mismo JSON como texto (alternativa para Render).
+FIREBASE_CREDENTIALS_FILE = os.getenv("FIREBASE_CREDENTIALS_FILE") or None
+if FIREBASE_CREDENTIALS_FILE and not Path(FIREBASE_CREDENTIALS_FILE).is_absolute():
+    FIREBASE_CREDENTIALS_FILE = str(RAIZ_PROYECTO / FIREBASE_CREDENTIALS_FILE)
+FIREBASE_CREDENTIALS = os.getenv("FIREBASE_CREDENTIALS") or None
+
 # Orígenes del frontend autorizados a consumir la API (CORS)
 CORS_ORIGINS = [
     origen.strip()

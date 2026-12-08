@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Formulario para registrar o editar una recolección (RecoleccionFormFragment).
+      - CoordinatorLayout raíz (así el Snackbar aparece dentro de la pantalla y no tapa la barra inferior)
+        con dos hijos que se turnan (StateViewHelper): el formulario ("contenido") y la vista de estado
+        (cargando proveedores y pilas / no hay proveedores / error con Reintentar).
+      - Desplegables: TextInputLayout con estilo ExposedDropdownMenu + MaterialAutoCompleteTextView con
+        inputType="none" (no se escribe, solo se elige). Llevan saveEnabled="false" porque el fragment
+        vuelve a poner el texto con lo que guarda el ViewModel; si Android restaurara el texto al girar,
+        el desplegable quedaría filtrado y mostraría una sola opción.
+      - Fecha: campo no editable con ícono de calendario; al tocar el campo o el ícono se abre el selector.
+      - El orden de los campos es el mismo del validador y del formulario web.
+-->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.recolecciones.RecoleccionFormFragment">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/contenido"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:padding="@dimen/margen_pantalla">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Proveedor (punto de origen del residuo): proveedores activos -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_proveedor"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/recoleccion_campo_proveedor"
+                app:helperText="@string/recoleccion_ayuda_proveedor">
+
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    android:id="@+id/campo_proveedor"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none"
+                    android:saveEnabled="false" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Fecha de recolección: se elige en el calendario (no deja días futuros) -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_fecha"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_s"
+                android:hint="@string/recoleccion_campo_fecha"
+                app:endIconContentDescription="@string/recoleccion_elegir_fecha"
+                app:endIconDrawable="@drawable/ic_calendario"
+                app:endIconMode="custom">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_fecha"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:cursorVisible="false"
+                    android:focusable="false"
+                    android:inputType="none"
+                    android:saveEnabled="false"
+                    tools:text="07/12/2026" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Peso en báscula: acepta coma o punto decimal (FormUtil.decimal) -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_peso"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_s"
+                android:hint="@string/recoleccion_campo_peso"
+                app:helperText="@string/recoleccion_ayuda_peso"
+                app:suffixText="@string/recoleccion_sufijo_kg">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_peso"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:digits="0123456789.,"
+                    android:imeOptions="actionDone"
+                    android:importantForAutofill="no"
+                    android:inputType="numberDecimal"
+                    android:maxLength="10" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Tipo de residuo (al elegir el proveedor se propone el que él entrega) -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_tipo_residuo"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_s"
+                android:hint="@string/recoleccion_campo_tipo_residuo">
+
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    android:id="@+id/campo_tipo_residuo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none"
+                    android:saveEnabled="false" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Clasificación: APTO por defecto -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_clasificacion"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_s"
+                android:hint="@string/recoleccion_campo_clasificacion"
+                app:helperText="@string/recoleccion_ayuda_clasificacion">
+
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    android:id="@+id/campo_clasificacion"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none"
+                    android:saveEnabled="false" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Pila de destino (opcional). Se deshabilita cuando la clasificación es RECHAZADO -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_pila"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_s"
+                android:hint="@string/recoleccion_campo_pila"
+                app:helperText="@string/recoleccion_ayuda_pila">
+
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    android:id="@+id/campo_pila"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none"
+                    android:saveEnabled="false" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Observaciones: obligatorias (el motivo) si la clasificación no es APTO; máximo 400 -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_observaciones"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_s"
+                android:hint="@string/recoleccion_campo_observaciones"
+                app:counterEnabled="true"
+                app:counterMaxLength="400">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_observaciones"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top|start"
+                    android:importantForAutofill="no"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:maxLength="400"
+                    android:minLines="3" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Guardar: el texto cambia a "Guardar cambios" al editar -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_guardar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_m"
+                android:minHeight="56dp"
+                android:text="@string/recoleccion_registrar" />
+
+            <!-- Se ve mientras se envía el POST o el PUT -->
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:id="@+id/progreso_guardar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/espacio_m"
+                android:indeterminate="true"
+                android:visibility="gone"
+                app:indicatorColor="?attr/colorPrimary"
+                tools:visibility="visible" />
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Estados de la carga: cargando / sin proveedores / error con Reintentar (lo controla StateViewHelper) -->
+    <include
+        android:id="@+id/estado"
+        layout="@layout/view_state"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

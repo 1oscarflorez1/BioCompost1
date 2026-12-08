@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Medidas comunes. Úselas en los layouts para que todas las pantallas tengan los mismos espacios. -->
+<resources>
+
+    <!-- Espacios (márgenes y rellenos) en múltiplos de 4dp, como recomienda Material -->
+    <dimen name="espacio_xs">4dp</dimen>
+    <dimen name="espacio_s">8dp</dimen>
+    <dimen name="espacio_m">16dp</dimen>
+    <dimen name="espacio_l">24dp</dimen>
+    <dimen name="espacio_xl">32dp</dimen>
+
+    <!-- Margen lateral de las pantallas -->
+    <dimen name="margen_pantalla">16dp</dimen>
+
+    <!-- Tarjetas -->
+    <dimen name="radio_tarjeta">12dp</dimen>
+
+    <!-- Íconos -->
+    <dimen name="icono_estado">64dp</dimen>
+    <dimen name="icono_logo_grande">96dp</dimen>
+
+    <!-- Ancho máximo de formularios (login) en tabletas o en horizontal -->
+    <dimen name="ancho_maximo_formulario">480dp</dimen>
+
+</resources>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Tema de la app en modo oscuro. Debe tener los MISMOS ítems que values/themes.xml, con colores para fondo oscuro.
+    Los colores están definidos en values/colors.xml (los que terminan en _noche).
+-->
+<resources>
+
+    <style name="Theme.BioCompost" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Verde claro sobre fondo oscuro -->
+        <item name="colorPrimary">@color/verde_noche</item>
+        <item name="colorOnPrimary">@color/texto_sobre_verde_noche</item>
+        <item name="colorPrimaryContainer">@color/verde_oscuro</item>
+        <item name="colorOnPrimaryContainer">@color/verde_borde</item>
+        <item name="colorPrimaryInverse">@color/verde</item>
+
+        <!-- Tierra -->
+        <item name="colorSecondary">@color/tierra_noche</item>
+        <item name="colorOnSecondary">@color/texto_sobre_tierra_noche</item>
+        <item name="colorSecondaryContainer">@color/contenedor_tierra_noche</item>
+        <item name="colorOnSecondaryContainer">@color/tierra_claro</item>
+
+        <!-- Azul informativo -->
+        <item name="colorTertiary">@color/azul_info_noche</item>
+        <item name="colorOnTertiary">@color/texto_sobre_azul_noche</item>
+        <item name="colorTertiaryContainer">@color/contenedor_azul_noche</item>
+        <item name="colorOnTertiaryContainer">@color/azul_info_claro</item>
+
+        <!-- Fondos y superficies oscuras -->
+        <item name="android:colorBackground">@color/fondo_noche</item>
+        <item name="colorOnBackground">@color/texto_principal_noche</item>
+        <item name="colorSurface">@color/superficie_noche</item>
+        <item name="colorOnSurface">@color/texto_principal_noche</item>
+        <item name="colorSurfaceVariant">@color/variante_superficie_noche</item>
+        <item name="colorOnSurfaceVariant">@color/texto_suave_noche</item>
+        <item name="colorSurfaceContainerLowest">@color/superficie_contenedor_minima_noche</item>
+        <item name="colorSurfaceContainerLow">@color/superficie_contenedor_baja_noche</item>
+        <item name="colorSurfaceContainer">@color/superficie_contenedor_noche</item>
+        <item name="colorSurfaceContainerHigh">@color/superficie_contenedor_alta_noche</item>
+        <item name="colorSurfaceContainerHighest">@color/superficie_contenedor_maxima_noche</item>
+        <item name="colorSurfaceInverse">@color/superficie_inversa_noche</item>
+        <item name="colorOnSurfaceInverse">@color/texto_sobre_inversa_noche</item>
+        <item name="colorOutline">@color/contorno_noche</item>
+        <item name="colorOutlineVariant">@color/contorno_suave_noche</item>
+
+        <!-- Barra de estado oscura con íconos claros -->
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+</resources>

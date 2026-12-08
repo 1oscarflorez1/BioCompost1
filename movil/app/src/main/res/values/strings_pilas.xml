@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Textos del módulo Pilas y monitoreo (responsable: Sergio Rosas).
+    Prefijos: pilas_ (lista), pila_ (datos y detalle de una pila), monitoreo_ (mediciones y formulario).
+
+    Ojo con el signo de porcentaje: en los textos con argumentos (%1$s) un "%" normal se escribe "%%";
+    los textos sin argumentos que llevan "%" tienen formatted="false".
+-->
+<resources>
+
+    <!-- ===== Lista de pilas: filtro por fase (el código de cada fase va en el android:tag del chip) ===== -->
+    <string name="pilas_filtro_descripcion">Filtrar las pilas por fase</string>
+    <string name="pilas_fase_todas">Todas</string>
+    <string name="pilas_fase_mesofilica">Mesofílica</string>
+    <string name="pilas_fase_termofilica">Termofílica</string>
+    <string name="pilas_fase_enfriamiento">Enfriamiento</string>
+    <string name="pilas_fase_maduracion">Maduración</string>
+    <string name="pilas_fase_finalizada">Finalizada</string>
+
+    <!-- Lista vacía: un título por fase (StateViewHelper recibe el id del texto, no un texto armado) -->
+    <string name="pilas_vacio_todas">No hay pilas registradas</string>
+    <string name="pilas_vacio_mesofilica">No hay pilas en fase Mesofílica</string>
+    <string name="pilas_vacio_termofilica">No hay pilas en fase Termofílica</string>
+    <string name="pilas_vacio_enfriamiento">No hay pilas en fase Enfriamiento</string>
+    <string name="pilas_vacio_maduracion">No hay pilas en fase Maduración</string>
+    <string name="pilas_vacio_finalizada">No hay pilas en fase Finalizada</string>
+    <string name="pilas_vacio_mensaje">Elige otra fase o desliza hacia abajo para actualizar.</string>
+
+    <!-- ===== Datos de una pila (tarjeta de la lista y cabeceras del detalle y del formulario) ===== -->
+    <string name="pila_inicio">Inicio %1$s</string>
+    <string name="pila_inicio_dias">Inicio %1$s · %2$s</string>
+    <plurals name="pila_dias">
+        <item quantity="one">%1$d día</item>
+        <item quantity="other">%1$d días</item>
+    </plurals>
+    <string name="pila_kg_recibidos">%1$s recibidos</string>
+    <string name="pila_kg_de_capacidad">%1$s de %2$s</string>
+    <string name="pila_ocupacion">Ocupación: %1$s</string>
+    <string name="pila_abono">Abono producido: %1$s</string>
+    <string name="pila_ultima_medicion">Última medición: %1$s · %2$s · %3$s</string>
+    <string name="pila_sin_mediciones">Sin mediciones</string>
+
+    <!-- ===== Detalle de la pila ===== -->
+    <string name="pila_detalle_fecha_inicio">Fecha de inicio</string>
+    <string name="pila_detalle_fecha_fin">Fecha de finalización</string>
+    <string name="pila_detalle_dias">Días de proceso</string>
+    <string name="pila_detalle_recolecciones">Recolecciones</string>
+    <string name="pila_detalle_kg_recibidos">Residuo recibido</string>
+    <string name="pila_detalle_abono">Abono producido</string>
+    <string name="pila_detalle_observaciones">Observaciones</string>
+    <string name="pila_mediciones">Mediciones</string>
+    <string name="pila_mediciones_total">Mediciones (%1$d)</string>
+    <string name="pila_mediciones_vacio_titulo">Esta pila aún no tiene mediciones</string>
+    <string name="pila_mediciones_vacio_mensaje">Aquí aparecerán la temperatura y la humedad de cada visita.</string>
+    <string name="pila_registrar_medicion">Registrar medición</string>
+    <string name="pila_vacio_titulo">Pila sin información</string>
+    <string name="pila_vacio_mensaje">El servidor no devolvió los datos de la pila. Vuelve atrás e inténtalo de nuevo.</string>
+    <string name="pila_sin_argumento">No se indicó qué pila mostrar. Vuelve atrás y elige una pila de la lista.</string>
+
+    <!-- ===== Una medición del historial (item_monitoreo.xml) ===== -->
+    <string name="monitoreo_temperatura">Temperatura</string>
+    <string name="monitoreo_humedad">Humedad</string>
+    <string name="monitoreo_ph">pH</string>
+    <string name="monitoreo_volteo">Volteo</string>
+    <string name="monitoreo_valor_temperatura">%1$s °C</string>
+    <string name="monitoreo_valor_humedad">%1$s %%</string>
+    <string name="monitoreo_registro_de">Registró: %1$s</string>
+
+    <!-- ===== Formulario de monitoreo (solo administrador) ===== -->
+    <string name="monitoreo_pila">Pila</string>
+    <string name="monitoreo_sin_pila">No se indicó a qué pila registrarle la medición. Vuelve atrás y ábrela desde el detalle de la pila.</string>
+    <string name="monitoreo_aviso_finalizada">Esta pila está finalizada: ya no se le pueden registrar mediciones.</string>
+    <string name="monitoreo_campo_fecha">Fecha de la medición</string>
+    <string name="monitoreo_elegir_fecha">Elegir la fecha de la medición</string>
+    <string name="monitoreo_ayuda_fecha">Desde el %1$s (inicio de la pila) hasta hoy</string>
+    <string name="monitoreo_sufijo_temperatura">°C</string>
+    <string name="monitoreo_ayuda_temperatura">Entre 0 y 90 °C. Recomendado: hasta 70 °C</string>
+    <string name="monitoreo_sufijo_humedad" formatted="false">%</string>
+    <string name="monitoreo_ayuda_humedad" formatted="false">Entre 0 y 100 %. Recomendado: entre 40 % y 65 %</string>
+    <string name="monitoreo_campo_ph">pH (opcional)</string>
+    <string name="monitoreo_ayuda_ph">Entre 0 y 14</string>
+    <string name="monitoreo_campo_volteo">Se volteó la pila en esta visita</string>
+    <string name="monitoreo_campo_observaciones">Observaciones (opcional)</string>
+    <string name="monitoreo_guardar">Guardar medición</string>
+    <string name="monitoreo_guardando">Guardando la medición…</string>
+    <string name="monitoreo_guardado">Medición registrada</string>
+    <string name="monitoreo_error_numero">Debe ser un número</string>
+    <string name="monitoreo_error_solo_admin">Solo el administrador puede registrar mediciones</string>
+    <string name="monitoreo_error_generico">No fue posible registrar la medición</string>
+
+    <!-- Diálogo cuando la medición está fuera del rango recomendado (no es un error: se guarda con alerta) -->
+    <string name="monitoreo_rango_titulo">Medición fuera del rango recomendado</string>
+    <string name="monitoreo_rango_temperatura_alta">• Temperatura de %1$s: supera el máximo recomendado de %2$s.</string>
+    <string name="monitoreo_rango_humedad_baja">• Humedad de %1$s: está por debajo del mínimo recomendado de %2$s.</string>
+    <string name="monitoreo_rango_humedad_alta">• Humedad de %1$s: supera el máximo recomendado de %2$s.</string>
+    <string name="monitoreo_rango_pregunta">La medición quedará registrada con una alerta. ¿Deseas guardarla de todas formas?</string>
+    <string name="monitoreo_rango_guardar">Guardar de todas formas</string>
+    <string name="monitoreo_rango_revisar">Revisar</string>
+
+</resources>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Textos del módulo Reportes (responsable: Oscar Florez).
+    Prefijos: reportes_ para la pantalla (fragment_reportes.xml) y reporte_ para las filas de las
+    listas (item_reporte_mes.xml e item_reporte_proveedor.xml).
+-->
+<resources>
+
+    <!-- ===== Año del reporte (desplegable) ===== -->
+    <string name="reportes_anio">Año</string>
+
+    <!-- ===== Consolidado mensual ===== -->
+    <string name="reportes_consolidado_titulo">Consolidado mensual %1$s</string>
+    <string name="reportes_explicacion_desviadas">Toneladas desviadas del vertedero = residuo aprovechable que no fue rechazado (recolecciones aptas y condicionadas).</string>
+    <string name="reportes_total_desviadas">Toneladas desviadas del vertedero</string>
+    <string name="reportes_total_recolecciones">Recolecciones</string>
+    <string name="reportes_total_rechazadas">Toneladas rechazadas</string>
+    <string name="reportes_total_lotes">Lotes producidos</string>
+    <string name="reportes_total_abono">Abono producido</string>
+    <string name="reportes_meses_titulo">Detalle por mes</string>
+    <string name="reportes_sin_movimientos">Sin movimientos en %1$s</string>
+    <!-- Estado vacío de toda la pantalla (la API respondió sin cuerpo) -->
+    <string name="reportes_vacio_titulo">Sin información</string>
+    <string name="reportes_vacio_mensaje">El servidor no devolvió el reporte. Desliza hacia abajo para intentarlo de nuevo.</string>
+
+    <!-- Una fila del detalle por mes (item_reporte_mes.xml) -->
+    <string name="reporte_mes_recolecciones">Recolecciones</string>
+    <string name="reporte_mes_desviadas">Desviadas</string>
+    <string name="reporte_mes_rechazadas">Rechazadas</string>
+    <string name="reporte_mes_lotes">Lotes</string>
+    <string name="reporte_mes_abono">Abono producido</string>
+
+    <!-- ===== Aporte por proveedor ===== -->
+    <string name="reportes_proveedores_titulo">Aporte por proveedor</string>
+    <string name="reportes_proveedores_descripcion">Residuo que entregó cada proveedor entre las fechas elegidas. Toca el rango para cambiarlo.</string>
+    <string name="reportes_rango">%1$s – %2$s</string>
+    <string name="reportes_rango_descripcion">Rango de fechas: del %1$s al %2$s. Toca para cambiarlo</string>
+    <string name="reportes_rango_selector_titulo">Rango del aporte por proveedor</string>
+    <string name="reportes_proveedores_vacio_titulo">Sin proveedores para mostrar</string>
+    <string name="reportes_proveedores_vacio_mensaje">No hay aportes de proveedores en el rango elegido</string>
+
+    <!-- Una fila del aporte por proveedor (item_reporte_proveedor.xml) -->
+    <string name="reporte_proveedor_ubicacion">%1$s · %2$s</string>
+    <string name="reporte_proveedor_recolecciones">Recolecciones</string>
+    <string name="reporte_proveedor_aprovechados">Aprovechado</string>
+    <string name="reporte_proveedor_rechazados">Rechazado</string>
+
+</resources>

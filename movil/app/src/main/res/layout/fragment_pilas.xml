@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Pestaña Pilas (PilasFragment): filtro por fase arriba y la lista de pilas debajo.
+      - Los chips van dentro de un HorizontalScrollView porque no caben en pantallas angostas.
+        Selección única y obligatoria: siempre hay una fase elegida. El código de cada fase va en
+        android:tag (el chip "Todas" no tiene tag = sin filtro). El chip marcado lo pone el fragment
+        según PilasViewModel.
+      - Debajo, el patrón del dashboard: un FrameLayout con dos hijos que se turnan
+        (StateViewHelper los muestra/oculta):
+          1. SwipeRefreshLayout > RecyclerView "rv_pilas" (los datos).
+          2. <include> de view_state (cargando / vacío / error con botón Reintentar).
+        Los chips quedan fuera de ese FrameLayout: se puede cambiar de fase aunque la lista esté vacía.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".ui.pilas.PilasFragment">
+
+    <!-- Con id, Android recuerda cuánto se deslizó la fila al volver de otra pantalla o al girar -->
+    <HorizontalScrollView
+        android:id="@+id/scroll_fases"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/margen_pantalla"
+        android:paddingTop="@dimen/espacio_s"
+        android:paddingEnd="@dimen/margen_pantalla"
+        android:scrollbars="none">
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chips_fase"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/pilas_filtro_descripcion"
+            app:selectionRequired="true"
+            app:singleLine="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_todas"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/pilas_fase_todas" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_mesofilica"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:tag="MESOFILICA"
+                android:text="@string/pilas_fase_mesofilica" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_termofilica"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:tag="TERMOFILICA"
+                android:text="@string/pilas_fase_termofilica" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_enfriamiento"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:tag="ENFRIAMIENTO"
+                android:text="@string/pilas_fase_enfriamiento" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_maduracion"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:tag="MADURACION"
+                android:text="@string/pilas_fase_maduracion" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_finalizada"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:tag="FINALIZADA"
+                android:text="@string/pilas_fase_finalizada" />
+
+        </com.google.android.material.chip.ChipGroup>
+
+    </HorizontalScrollView>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+            android:id="@+id/swipe_refresh"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_pilas"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingStart="@dimen/margen_pantalla"
+                android:paddingTop="@dimen/espacio_s"
+                android:paddingEnd="@dimen/margen_pantalla"
+                android:paddingBottom="@dimen/espacio_s"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:itemCount="3"
+                tools:listitem="@layout/item_pila" />
+
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+        <!-- Estados de la lista: cargando / vacío / error (lo controla StateViewHelper) -->
+        <include
+            android:id="@+id/estado"
+            layout="@layout/view_state"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+    </FrameLayout>
+
+</LinearLayout>

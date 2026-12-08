@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Textos de las pantallas base: splash, login, perfil y dashboard.
+    Cada módulo usa su propio prefijo para evitar conflictos al unir ramas.
+-->
+<resources>
+
+    <!-- Splash -->
+    <string name="splash_subtitulo">Trazabilidad del compostaje</string>
+    <string name="splash_comprobando">Comprobando tu sesión…</string>
+    <string name="splash_renovando">Renovando tu sesión…</string>
+
+    <!-- Login -->
+    <string name="login_titulo">Iniciar sesión</string>
+    <string name="login_subtitulo">Ingresa con tu correo de BioCompost</string>
+    <string name="login_correo">Correo electrónico</string>
+    <string name="login_contrasena">Contraseña</string>
+    <string name="login_ingresar">Ingresar</string>
+    <string name="login_conectando">Conectando con el servidor… La primera vez puede tardar hasta un minuto.</string>
+    <string name="login_error_correo">Escribe un correo válido</string>
+    <string name="login_error_contrasena">Escribe tu contraseña</string>
+    <string name="login_error_generico">No fue posible iniciar sesión</string>
+    <string name="login_modo_desarrollo">Modo desarrollo: Firebase no está configurado; se usa el login directo de la API</string>
+
+    <!-- Perfil -->
+    <string name="perfil_rol">Rol</string>
+    <string name="perfil_permisos_admin">Puedes registrar recolecciones y monitoreos, crear lotes y eliminar recolecciones.</string>
+    <string name="perfil_permisos_recolector">Puedes registrar recolecciones y editar las que tú registraste.</string>
+    <string name="perfil_conexion">Conexión</string>
+    <string name="perfil_metodo">Inicio de sesión</string>
+    <string name="perfil_metodo_firebase">Firebase Authentication</string>
+    <string name="perfil_metodo_directo">API directa (modo desarrollo)</string>
+    <string name="perfil_servidor">Servidor</string>
+    <string name="perfil_cerrar_sesion">Cerrar sesión</string>
+    <string name="perfil_sin_dato">—</string>
+
+    <!-- Dashboard (Inicio) -->
+    <string name="dashboard_saludo">Hola, %1$s</string>
+    <string name="dashboard_saludo_sin_nombre">Hola</string>
+    <string name="dashboard_subtitulo">Resumen de la operación de compostaje</string>
+    <string name="dashboard_kpi_toneladas">Toneladas desviadas</string>
+    <string name="dashboard_kpi_toneladas_detalle">Residuo desviado de vertederos</string>
+    <string name="dashboard_kpi_abono">Abono producido</string>
+    <string name="dashboard_kpi_abono_detalle">%1$s disponibles</string>
+    <string name="dashboard_kpi_rendimiento">Rendimiento</string>
+    <string name="dashboard_kpi_rendimiento_detalle">Residuo → abono en pilas finalizadas</string>
+    <string name="dashboard_kpi_recolecciones">Recolecciones del mes</string>
+    <string name="dashboard_kpi_recolecciones_detalle">%1$s aprovechados</string>
+    <string name="dashboard_alertas_titulo">Alertas de pilas</string>
+    <string name="dashboard_alertas_titulo_con_total">Alertas de pilas (%1$d)</string>
+    <string name="dashboard_sin_alertas">Todas las pilas activas están en rango</string>
+    <string name="dashboard_alerta_fecha">Último monitoreo: %1$s</string>
+    <string name="dashboard_ultimas_titulo">Últimas recolecciones</string>
+    <string name="dashboard_sin_recolecciones">Aún no hay recolecciones registradas</string>
+    <string name="dashboard_recoleccion_detalle">%1$s · %2$s</string>
+    <string name="dashboard_vacio_titulo">Sin información</string>
+    <string name="dashboard_vacio_mensaje">El servidor no devolvió datos del tablero. Desliza hacia abajo para intentarlo de nuevo.</string>
+
+</resources>

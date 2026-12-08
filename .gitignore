@@ -25,3 +25,7 @@ CLAUDE.md
 # Credenciales de Oracle Cloud (despliegue): nunca subir
 .env.nube
 wallet/
+
+# Llave de la cuenta de servicio de Firebase (la usa el backend): nunca subir
+firebase-credenciales.json
+*firebase-adminsdk*.json

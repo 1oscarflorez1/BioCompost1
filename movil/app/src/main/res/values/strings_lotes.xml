@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Textos del módulo Lotes de abono y trazabilidad (responsable: Robin Guzman).
+    Prefijos: lotes_ (lista), lote_ (datos de un lote, detalle y formulario) y traza_ (trazabilidad).
+    Los mensajes de las reglas del backend están en LoteValidador (Java puro, se prueba con JUnit);
+    aquí solo quedan los que revisan el TEXTO escrito en los kilos (lote_error_kilos_*) y el código
+    que quedó sin consecutivo (lote_error_codigo_incompleto).
+-->
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- ===== Lista de lotes (fragment_lotes.xml e item_lote.xml) ===== -->
+    <string name="lotes_buscar_hint">Buscar por código de lote o de pila</string>
+    <string name="lotes_filtro_descripcion">Filtrar los lotes por estado</string>
+    <string name="lotes_estado_todos">Todos</string>
+    <string name="lotes_estado_disponible">Disponible</string>
+    <string name="lotes_estado_despachado">Despachado</string>
+    <string name="lotes_nuevo">Nuevo lote</string>
+    <string name="lotes_vacio_titulo">No hay lotes con ese filtro</string>
+    <string name="lotes_vacio_mensaje">Cambia la búsqueda o el estado, o desliza hacia abajo para actualizar.</string>
+    <string name="lotes_sin_lotes_titulo">Aún no hay lotes de abono</string>
+    <string name="lotes_sin_lotes_mensaje">Cuando se registre el abono de una pila aparecerá aquí. Desliza hacia abajo para actualizar.</string>
+    <string name="lotes_item_pila">Pila de origen: %1$s</string>
+    <string name="lotes_item_fecha">Producido el %1$s</string>
+
+    <!-- ===== Detalle del lote = trazabilidad (fragment_lote_detalle.xml) ===== -->
+    <string name="traza_subtitulo">Del residuo de la báscula al bulto de abono</string>
+    <string name="lote_detalle_kilos">Abono producido</string>
+    <string name="lote_fecha_produccion">Fecha de producción</string>
+    <string name="lote_detalle_observaciones">Observaciones</string>
+    <string name="lote_sin_observaciones">Sin observaciones</string>
+    <string name="traza_pila_titulo">Pila de origen</string>
+    <string name="traza_ver_pila">Ver pila</string>
+    <string name="traza_resumen_titulo">Resumen de la pila</string>
+    <string name="traza_residuo">Residuo que entró</string>
+    <string name="traza_abono_pila">Abono de la pila</string>
+    <string name="traza_rendimiento">Rendimiento</string>
+    <string name="traza_proveedores">Proveedores</string>
+    <string name="traza_recolecciones">Recolecciones</string>
+    <string name="traza_rendimiento_ayuda">Rendimiento = abono de la pila ÷ residuo que entró × 100</string>
+    <string name="traza_recolecciones_titulo">Recolecciones de origen (%1$d)</string>
+    <string name="traza_sin_recolecciones">La pila no tiene recolecciones asociadas</string>
+
+    <!-- Una recolección de origen (item_traza_recoleccion.xml) -->
+    <string name="traza_proveedor_origen">%1$s · %2$s</string>
+    <string name="traza_fecha_residuo">%1$s · %2$s</string>
+
+    <!-- Estados especiales del detalle -->
+    <string name="lote_detalle_vacio_titulo">Lote sin información</string>
+    <string name="lote_detalle_vacio_mensaje">El servidor no devolvió la trazabilidad del lote. Desliza hacia abajo para intentarlo de nuevo.</string>
+    <string name="lote_sin_argumento">No se indicó qué lote mostrar. Vuelve atrás y elige un lote de la lista.</string>
+
+    <!-- ===== Formulario "Nuevo lote" (fragment_lote_form.xml, solo administrador) ===== -->
+    <string name="lote_form_subtitulo">Registra el abono que produjo una pila en maduración o finalizada.</string>
+    <string name="lote_sin_pilas">No hay pilas en maduración o finalizadas</string>
+    <string name="lote_sin_pilas_ayuda">Un lote se registra cuando la pila termina el compostaje. Revisa las fases en la pestaña Pilas.</string>
+    <string name="lote_campo_pila">Pila de origen</string>
+    <string name="lote_pila_ayuda">Solo pilas en maduración o finalizadas</string>
+    <string name="lote_pila_detalle">Inició el %1$s · recibió %2$s de residuo</string>
+    <!-- Opción del desplegable de pilas: "P-2026-01 - Finalizada" -->
+    <string name="lote_opcion_pila">%1$s - %2$s</string>
+    <string name="lote_campo_codigo">Código del lote</string>
+    <!-- Guiones normales (-) a propósito: son parte del código y el backend solo acepta letras, números y "-" -->
+    <string name="lote_codigo_ayuda" tools:ignore="TypographyDashes">Letras, números y guiones, por ejemplo L-2026-005</string>
+    <!-- Código que se propone al abrir el formulario: "L-2026-" (el año actual) -->
+    <string name="lote_codigo_sugerido" translatable="false">L-%1$s-</string>
+    <string name="lote_elegir_fecha">Elegir la fecha de producción</string>
+    <string name="lote_campo_kilos">Kilos producidos</string>
+    <string name="lote_sufijo_kg">kg</string>
+    <string name="lote_kilos_disponibles">Disponible en la pila: %1$s</string>
+    <string name="lote_campo_calidad">Calidad</string>
+    <string name="lote_campo_estado">Estado</string>
+    <string name="lote_campo_observaciones">Observaciones (opcional)</string>
+    <string name="lote_guardar">Guardar lote</string>
+    <string name="lote_guardado">Lote registrado</string>
+    <string name="lote_error_kilos_numero">Escribe un número válido, por ejemplo 1250,5</string>
+    <string name="lote_error_codigo_incompleto" tools:ignore="TypographyDashes">Completa el consecutivo, por ejemplo L-2026-005</string>
+    <string name="lote_error_kilos_miles">Escribe los kilos sin puntos de miles, por ejemplo 1700 o 1700,5</string>
+    <string name="lote_error_solo_admin">Solo el administrador puede registrar lotes</string>
+    <string name="lote_error_guardar">No fue posible registrar el lote</string>
+
+</resources>

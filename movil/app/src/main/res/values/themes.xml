@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Tema de la app (modo claro). El modo oscuro está en values-night/themes.xml con el MISMO nombre de estilo.
+    Material 3 toma los colores de estos "roles"; en los layouts use ?attr/colorPrimary, ?attr/colorSurface, etc.
+    en lugar de colores fijos, así la pantalla se ve bien en claro y en oscuro.
+-->
+<resources>
+
+    <style name="Theme.BioCompost" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Verde principal (botones, campos activos, indicadores) -->
+        <item name="colorPrimary">@color/verde</item>
+        <item name="colorOnPrimary">@color/blanco</item>
+        <item name="colorPrimaryContainer">@color/verde_borde</item>
+        <item name="colorOnPrimaryContainer">@color/verde_oscuro</item>
+        <item name="colorPrimaryInverse">@color/verde_noche</item>
+
+        <!-- Tierra como color secundario (chips, indicador de la barra inferior) -->
+        <item name="colorSecondary">@color/tierra</item>
+        <item name="colorOnSecondary">@color/blanco</item>
+        <item name="colorSecondaryContainer">@color/tierra_claro</item>
+        <item name="colorOnSecondaryContainer">@color/tierra_oscuro</item>
+
+        <!-- Azul "informativo" como terciario -->
+        <item name="colorTertiary">@color/azul_info</item>
+        <item name="colorOnTertiary">@color/blanco</item>
+        <item name="colorTertiaryContainer">@color/azul_info_claro</item>
+        <item name="colorOnTertiaryContainer">@color/azul_info_oscuro</item>
+
+        <!-- Fondo de las pantallas (gris verdoso del web) y superficies blancas (barras y tarjetas) -->
+        <item name="android:colorBackground">@color/fondo</item>
+        <item name="colorOnBackground">@color/texto_principal</item>
+        <item name="colorSurface">@color/superficie</item>
+        <item name="colorOnSurface">@color/texto_principal</item>
+        <item name="colorSurfaceVariant">@color/superficie_contenedor_maxima</item>
+        <item name="colorOnSurfaceVariant">@color/texto_suave</item>
+        <item name="colorSurfaceContainerLowest">@color/superficie</item>
+        <item name="colorSurfaceContainerLow">@color/superficie_contenedor_baja</item>
+        <item name="colorSurfaceContainer">@color/superficie_contenedor</item>
+        <item name="colorSurfaceContainerHigh">@color/superficie_contenedor_alta</item>
+        <item name="colorSurfaceContainerHighest">@color/superficie_contenedor_maxima</item>
+        <item name="colorSurfaceInverse">@color/superficie_inversa</item>
+        <item name="colorOnSurfaceInverse">@color/texto_sobre_inversa</item>
+        <item name="colorOutline">@color/contorno</item>
+        <item name="colorOutlineVariant">@color/contorno_suave</item>
+
+        <!-- Barra de estado del mismo color de la barra superior, con íconos oscuros -->
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <!--
+        Texto de la barra inferior: igual al de Material 3 pero sin espacio extra entre letras, para que
+        "Recolecciones" quepa completo (con el espaciado normal se cortaba en "Recoleccio…").
+        Se usa en activity_main.xml (itemTextAppearanceActive e itemTextAppearanceInactive); allí también
+        se apaga la negrita de la pestaña activa, que la hacía más ancha (la pestaña activa ya se
+        distingue por el fondo de color del ícono).
+    -->
+    <style name="TextAppearance.BioCompost.BarraInferior" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+</resources>
