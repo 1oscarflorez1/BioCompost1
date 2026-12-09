@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Una recolección en la lista (RecoleccionAdapter).
+      - Tocar la tarjeta abre el formulario de edición (si el usuario puede editarla).
+      - El chip de clasificación se pinta desde el adapter: APTO verde, CONDICIONADO tierra,
+        RECHAZADO con los colores de alerta.
+      - Los botones editar y eliminar se muestran u ocultan según el rol (RoleUi).
+-->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.Material3.CardView.Outlined"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/margen_pantalla"
+    android:layout_marginTop="@dimen/espacio_s"
+    android:layout_marginEnd="@dimen/margen_pantalla"
+    android:clickable="true"
+    android:focusable="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/espacio_m"
+        android:paddingTop="@dimen/espacio_m"
+        android:paddingEnd="@dimen/espacio_xs"
+        android:paddingBottom="@dimen/espacio_xs">
+
+        <!-- Proveedor y municipio | peso destacado -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/espacio_s"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/txt_proveedor"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="2"
+                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                    tools:text="Galería Alameda" />
+
+                <TextView
+                    android:id="@+id/txt_municipio"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textAppearance="?attr/textAppearanceBodySmall"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    tools:text="Cali" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/txt_peso"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/espacio_m"
+                android:maxLines="1"
+                android:textAppearance="?attr/textAppearanceTitleLarge"
+                android:textColor="?attr/colorPrimary"
+                android:textStyle="bold"
+                tools:text="320,5 kg" />
+
+        </LinearLayout>
+
+        <!-- Fecha · tipo de residuo -->
+        <TextView
+            android:id="@+id/txt_fecha_tipo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_s"
+            android:layout_marginEnd="@dimen/espacio_s"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            tools:text="15/10/2026 · Frutas" />
+
+        <!-- Clasificación (chip de color) y pila de destino -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_s"
+            android:layout_marginEnd="@dimen/espacio_s"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <!-- Solo informa: no se puede tocar (los toques pasan a la tarjeta) -->
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_clasificacion"
+                style="@style/Widget.Material3.Chip.Assist"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:clickable="false"
+                android:focusable="false"
+                app:chipMinHeight="28dp"
+                app:chipStrokeWidth="0dp"
+                app:ensureMinTouchTargetSize="false"
+                tools:text="Apto" />
+
+            <TextView
+                android:id="@+id/txt_pila"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/espacio_s"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                tools:text="Pila PILA-003" />
+
+        </LinearLayout>
+
+        <!-- Motivo de la clasificación u observaciones (se oculta si no hay) -->
+        <TextView
+            android:id="@+id/txt_observaciones"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_xs"
+            android:layout_marginEnd="@dimen/espacio_s"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:visibility="gone"
+            tools:text="Llegó con bolsas plásticas mezcladas"
+            tools:visibility="visible" />
+
+        <!-- Recolector | botones de solo ícono (editar y eliminar) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="48dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/txt_recolector"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                tools:text="Registró: Carlos Rodríguez" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_editar"
+                style="?attr/materialIconButtonStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/recoleccion_editar"
+                app:icon="@drawable/ic_editar" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_eliminar"
+                style="?attr/materialIconButtonStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/recoleccion_eliminar"
+                app:icon="@drawable/ic_eliminar"
+                app:iconTint="?attr/colorError" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

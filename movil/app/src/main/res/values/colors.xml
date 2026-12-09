@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Colores de BioCompost. La paleta base es la misma del frontend web (frontend/css/styles.css):
+    verde #2f7d4a, verde oscuro #1f4d30, verde claro #e8f3ec, tierra #8a5a2b, fondo #f5f6f2.
+    Los roles de Material 3 (colorPrimary, colorSurface, ...) se asignan en values/themes.xml
+    (tema claro) y values-night/themes.xml (tema oscuro).
+-->
+<resources>
+
+    <!-- ===== Paleta del proyecto (igual al web) ===== -->
+    <color name="verde">#2F7D4A</color>
+    <color name="verde_oscuro">#1F4D30</color>
+    <color name="verde_claro">#E8F3EC</color>
+    <color name="verde_borde">#B9DCC5</color>
+    <color name="tierra">#8A5A2B</color>
+    <color name="tierra_oscuro">#4A2E12</color>
+    <color name="tierra_claro">#F6EDE3</color>
+    <color name="azul_info">#1C6E8C</color>
+    <color name="azul_info_oscuro">#0B3A4A</color>
+    <color name="azul_info_claro">#D4ECF3</color>
+    <color name="blanco">#FFFFFF</color>
+
+    <!-- ===== Tema claro: fondos, superficies y textos ===== -->
+    <!-- fondo = color de fondo de las pantallas (como el body del web); superficie = tarjetas y barras -->
+    <color name="fondo">#F5F6F2</color>
+    <color name="superficie">#FFFFFF</color>
+    <color name="superficie_contenedor_baja">#FAFBF8</color>
+    <color name="superficie_contenedor">#F1F3EE</color>
+    <color name="superficie_contenedor_alta">#EBEDE8</color>
+    <color name="superficie_contenedor_maxima">#E3E5DF</color>
+    <color name="texto_principal">#1B1C1A</color>
+    <!-- Un poco más oscuro que el gris del web (#6b6f68) para que se lea bien en el celular -->
+    <color name="texto_suave">#5A5F57</color>
+    <color name="contorno">#767B72</color>
+    <color name="contorno_suave">#D5D8D0</color>
+    <color name="superficie_inversa">#2F312E</color>
+    <color name="texto_sobre_inversa">#F0F1EC</color>
+
+    <!-- ===== Tema oscuro (los usa values-night/themes.xml) ===== -->
+    <color name="verde_noche">#8CC29F</color>
+    <color name="texto_sobre_verde_noche">#0B3A1E</color>
+    <color name="tierra_noche">#E2BE97</color>
+    <color name="texto_sobre_tierra_noche">#432C12</color>
+    <color name="contenedor_tierra_noche">#5C4023</color>
+    <color name="azul_info_noche">#8FCFE0</color>
+    <color name="texto_sobre_azul_noche">#00363F</color>
+    <color name="contenedor_azul_noche">#1E4E5A</color>
+    <color name="fondo_noche">#111310</color>
+    <color name="superficie_noche">#1A1C19</color>
+    <color name="superficie_contenedor_minima_noche">#0C0E0B</color>
+    <color name="superficie_contenedor_baja_noche">#171916</color>
+    <color name="superficie_contenedor_noche">#1E201D</color>
+    <color name="superficie_contenedor_alta_noche">#282B27</color>
+    <color name="superficie_contenedor_maxima_noche">#333531</color>
+    <color name="texto_principal_noche">#E2E3DE</color>
+    <color name="texto_suave_noche">#C2C8BD</color>
+    <color name="variante_superficie_noche">#424940</color>
+    <color name="contorno_noche">#8C9388</color>
+    <color name="contorno_suave_noche">#424940</color>
+    <color name="superficie_inversa_noche">#E2E3DE</color>
+    <color name="texto_sobre_inversa_noche">#2F312E</color>
+
+    <!--
+        ===== Fases de las pilas =====
+        Mismo significado que los colores del web (mesofílica = ámbar, termofílica = rojo,
+        enfriamiento = azul, maduración = verde, finalizada = gris).
+        Pensados como fondo de chip/etiqueta con texto blanco (contraste mayor a 4.5:1),
+        o como color de un indicador. Funcionan en tema claro y oscuro.
+    -->
+    <color name="fase_mesofilica">#9A6200</color>
+    <color name="fase_termofilica">#C62828</color>
+    <color name="fase_enfriamiento">#1C6E8C</color>
+    <color name="fase_maduracion">#2F7D4A</color>
+    <color name="fase_finalizada">#616161</color>
+
+    <!-- ===== Alertas de pilas (temperatura mayor a 70 °C o humedad fuera de 40-65 %) ===== -->
+    <color name="alerta_fondo">#FDECEA</color>
+    <color name="alerta_texto">#8C1D18</color>
+
+</resources>

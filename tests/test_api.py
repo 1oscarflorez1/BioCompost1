@@ -2,6 +2,8 @@
 from datetime import date, timedelta
 
 from conftest import ADMIN, INACTIVO
+from core import config
+from services import auth_service
 
 HOY = date.today().isoformat()
 
@@ -263,3 +265,47 @@ def test_trazabilidad_de_lote(cliente, recolector):
     lote = cliente.get("/api/lotes", headers=recolector).json()[0]
     traza = cliente.get(f"/api/lotes/{lote['id_lote']}/trazabilidad", headers=recolector).json()
     assert traza["recolecciones"] and traza["num_proveedores"] >= 1
+
+
+# ---------------------------------------------------------------------------
+# 7. Inicio de sesión de la app móvil con Firebase
+#    No se llama a Firebase de verdad: se reemplaza la función que verifica el
+#    token por una que devuelve los datos que tendría un token válido.
+# ---------------------------------------------------------------------------
+TOKEN_FIREBASE = "token-de-firebase-simulado-para-las-pruebas"
+
+
+def _firebase_simulado(monkeypatch, datos_token):
+    monkeypatch.setattr(auth_service, "verificar_token", lambda id_token: datos_token)
+
+
+def test_login_firebase_correo_verificado_devuelve_token_de_biocompost(cliente, monkeypatch):
+    _firebase_simulado(monkeypatch, {"uid": "abc123", "email": "admin@biocompost.com", "email_verified": True})
+    respuesta = cliente.post("/api/auth/firebase", json={"id_token": TOKEN_FIREBASE})
+    assert respuesta.status_code == 200, respuesta.text
+    datos = respuesta.json()
+    assert datos["token_type"] == "bearer" and datos["access_token"]
+    assert datos["usuario"]["rol"] == "ADMINISTRADOR"
+    # El token entregado sirve para el resto de la API
+    sesion = cliente.get("/api/auth/me", headers={"Authorization": f"Bearer {datos['access_token']}"})
+    assert sesion.status_code == 200 and sesion.json()["correo"] == "admin@biocompost.com"
+
+
+def test_login_firebase_correo_sin_verificar(cliente, monkeypatch):
+    _firebase_simulado(monkeypatch, {"uid": "abc123", "email": "admin@biocompost.com", "email_verified": False})
+    respuesta = cliente.post("/api/auth/firebase", json={"id_token": TOKEN_FIREBASE})
+    assert respuesta.status_code == 403
+
+
+def test_login_firebase_correo_no_registrado(cliente, monkeypatch):
+    _firebase_simulado(monkeypatch, {"uid": "xyz789", "email": "desconocido@ejemplo.com", "email_verified": True})
+    respuesta = cliente.post("/api/auth/firebase", json={"id_token": TOKEN_FIREBASE})
+    assert respuesta.status_code == 403
+    assert "no está registrado" in respuesta.json()["detail"]
+
+
+def test_login_firebase_sin_credenciales_en_el_servidor(cliente, monkeypatch):
+    monkeypatch.setattr(config, "FIREBASE_CREDENTIALS_FILE", None)
+    monkeypatch.setattr(config, "FIREBASE_CREDENTIALS", None)
+    respuesta = cliente.post("/api/auth/firebase", json={"id_token": "x" * 40})
+    assert respuesta.status_code == 503

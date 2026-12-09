@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Lista de lotes de abono (pestaña Lotes). Sigue el patrón de fragment_dashboard.xml:
+      - Arriba, los filtros: búsqueda por código de lote o de pila y estado (chips de selección única).
+      - Debajo, un FrameLayout con dos hijos que se turnan (los controla StateViewHelper):
+          1. SwipeRefreshLayout > RecyclerView "contenido" (la lista de lotes).
+          2. <include> "estado": cargando / vacío / error con botón Reintentar.
+      - Raíz CoordinatorLayout: el botón flotante "Nuevo lote" (solo administrador) queda abajo a la
+        derecha y los Snackbar aparecen encima de él. La lista tiene paddingBottom + clipToPadding="false"
+        para que el botón no tape el último lote.
+-->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.lotes.LotesFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- ===== Búsqueda (la X borra el texto; busca al pulsar "Buscar" o al dejar de escribir) ===== -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/til_buscar"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margen_pantalla"
+            android:layout_marginTop="@dimen/espacio_m"
+            android:layout_marginEnd="@dimen/margen_pantalla"
+            android:hint="@string/lotes_buscar_hint"
+            app:endIconMode="clear_text"
+            app:startIconDrawable="@drawable/lotes_ic_buscar">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_buscar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="actionSearch"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:maxLines="1" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- ===== Estado del lote (selección única; siempre hay un chip marcado) =====
+             Va en un HorizontalScrollView: con letra grande o pantalla angosta se desliza de lado
+             en lugar de recortar el último chip. -->
+        <!-- Con id, Android recuerda cuánto se deslizó la fila al volver de otra pantalla o al girar -->
+        <HorizontalScrollView
+            android:id="@+id/scroll_estados"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:paddingStart="@dimen/margen_pantalla"
+            android:paddingTop="@dimen/espacio_xs"
+            android:paddingEnd="@dimen/margen_pantalla"
+            android:scrollbars="none">
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/grupo_estado"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/lotes_filtro_descripcion"
+                app:selectionRequired="true"
+                app:singleLine="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_todos"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:text="@string/lotes_estado_todos" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_disponible"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/lotes_estado_disponible" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_despachado"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/lotes_estado_despachado" />
+
+            </com.google.android.material.chip.ChipGroup>
+
+        </HorizontalScrollView>
+
+        <!-- ===== Lista o estado (cargando / vacío / error) ===== -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+                android:id="@+id/swipe_refresh"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <!-- 88dp abajo = alto del botón flotante (56dp) + su margen (16dp) + 16dp de aire -->
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/contenido"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clipToPadding="false"
+                    android:paddingStart="@dimen/margen_pantalla"
+                    android:paddingTop="@dimen/espacio_s"
+                    android:paddingEnd="@dimen/margen_pantalla"
+                    android:paddingBottom="88dp"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    tools:itemCount="4"
+                    tools:listitem="@layout/item_lote" />
+
+            </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+            <!-- Estados de la lista: cargando / vacío / error (lo controla StateViewHelper) -->
+            <include
+                android:id="@+id/estado"
+                layout="@layout/view_state"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+        </FrameLayout>
+
+    </LinearLayout>
+
+    <!-- Solo lo ve el administrador (LotesFragment lo muestra con RoleUi.puedeCrearLote) -->
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/btn_nuevo_lote"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="@dimen/margen_pantalla"
+        android:text="@string/lotes_nuevo"
+        android:visibility="gone"
+        app:icon="@drawable/ic_agregar"
+        tools:visibility="visible" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

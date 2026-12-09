@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Lista de recolecciones (pestaña Recolecciones). Sigue el patrón del dashboard, con estos cambios:
+      - CoordinatorLayout raíz: así el botón flotante sube cuando aparece un Snackbar.
+      - Arriba, la búsqueda y una fila de chips con los dos filtros. Quedan FUERA de la zona que oculta
+        StateViewHelper, para poder cambiar el filtro aunque la lista quede vacía.
+      - Debajo, igual que el dashboard: SwipeRefreshLayout con la lista + <include> de view_state
+        (StateViewHelper muestra uno u otro).
+      - Botón flotante "Nueva recolección" abajo a la derecha. La lista tiene paddingBottom de 88dp
+        (56 del botón + 2 márgenes de 16) y clipToPadding="false" para que el botón no tape la última tarjeta.
+-->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.recolecciones.RecoleccionesFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Búsqueda por proveedor o municipio (se filtra en el celular mientras escribe; la X borra el texto) -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/til_buscar"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margen_pantalla"
+            android:layout_marginTop="@dimen/espacio_s"
+            android:layout_marginEnd="@dimen/margen_pantalla"
+            android:hint="@string/recolecciones_buscar_hint"
+            app:endIconMode="clear_text"
+            app:startIconDrawable="@drawable/lotes_ic_buscar">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_buscar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="actionSearch"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:maxLines="1" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!--
+            Los dos filtros van en UNA sola fila que se desliza de lado (en horizontal ahorra espacio
+            para la lista), separados por una línea vertical:
+              Filtro 1: todas las recolecciones o solo las que registró el usuario.
+              Filtro 2: clasificación. El código de cada una va en el tag del chip ("Todas" no tiene tag).
+            Tiene id para que Android recuerde cuánto se deslizó la fila (al volver del formulario o al
+            girar, el chip marcado sigue a la vista).
+        -->
+        <HorizontalScrollView
+            android:id="@+id/scroll_filtros"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:paddingStart="@dimen/margen_pantalla"
+            android:paddingTop="@dimen/espacio_xs"
+            android:paddingEnd="@dimen/margen_pantalla"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/grupo_autor"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/recolecciones_filtro_autor_descripcion"
+                    app:selectionRequired="true"
+                    app:singleLine="true"
+                    app:singleSelection="true">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip_autor_todas"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/recolecciones_filtro_todas" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip_autor_mias"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/recolecciones_filtro_mias" />
+
+                </com.google.android.material.chip.ChipGroup>
+
+                <!-- Línea vertical que separa los dos filtros -->
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="24dp"
+                    android:layout_marginStart="@dimen/espacio_m"
+                    android:layout_marginEnd="@dimen/espacio_m"
+                    android:background="?attr/colorOutlineVariant" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/grupo_clasificacion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/recolecciones_filtro_clasificacion_descripcion"
+                    app:selectionRequired="true"
+                    app:singleLine="true"
+                    app:singleSelection="true">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip_clasificacion_todas"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/recolecciones_clasificacion_todas" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip_clasificacion_apto"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:tag="APTO"
+                        android:text="@string/recolecciones_clasificacion_apto" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip_clasificacion_condicionado"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:tag="CONDICIONADO"
+                        android:text="@string/recolecciones_clasificacion_condicionado" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip_clasificacion_rechazado"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:tag="RECHAZADO"
+                        android:text="@string/recolecciones_clasificacion_rechazado" />
+
+                </com.google.android.material.chip.ChipGroup>
+
+            </LinearLayout>
+
+        </HorizontalScrollView>
+
+        <!-- Lista y estados (cargando / vacío / error): StateViewHelper muestra uno u otro -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+                android:id="@+id/swipe_refresh"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rv_recolecciones"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clipToPadding="false"
+                    android:paddingTop="@dimen/espacio_xs"
+                    android:paddingBottom="88dp"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    tools:itemCount="3"
+                    tools:listitem="@layout/item_recoleccion" />
+
+            </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+            <include
+                android:id="@+id/estado"
+                layout="@layout/view_state"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+        </FrameLayout>
+
+    </LinearLayout>
+
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/fab_nueva"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="@dimen/margen_pantalla"
+        android:text="@string/recolecciones_nueva"
+        app:icon="@drawable/ic_agregar" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

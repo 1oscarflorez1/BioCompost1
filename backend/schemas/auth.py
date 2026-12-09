@@ -6,6 +6,14 @@ class LoginEntrada(BaseModel):
     contrasena: str = Field(min_length=1, max_length=50)
 
 
+class FirebaseLoginEntrada(BaseModel):
+    id_token: str = Field(
+        min_length=20,
+        max_length=5000,
+        description="ID token que entrega Firebase Authentication a la app móvil al iniciar sesión",
+    )
+
+
 class UsuarioSesion(BaseModel):
     id_usuario: int
     nombre: str

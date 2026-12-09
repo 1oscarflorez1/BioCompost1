@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Seguridad de red (build release y configuración por defecto): solo HTTPS.
+    El build debug usa app/src/debug/res/xml/network_security_config.xml, que además permite
+    http:// hacia el backend local (10.0.2.2, localhost y 127.0.0.1).
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

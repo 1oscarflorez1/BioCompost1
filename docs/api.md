@@ -3,14 +3,23 @@
 Documentación interactiva (Swagger / OpenAPI) generada por FastAPI: <http://127.0.0.1:8000/docs>
 · Esquema OpenAPI: <http://127.0.0.1:8000/openapi.json>
 
-Todas las rutas (excepto login y salud) requieren el encabezado `Authorization: Bearer <token>`.
+Todas las rutas (excepto los dos inicios de sesión y salud) requieren el encabezado `Authorization: Bearer <token>`.
 
 ## Autenticación
 
 | Método | Ruta | Descripción | Rol |
 |---|---|---|---|
 | POST | `/api/auth/login` | Inicia sesión; devuelve `access_token` y datos del usuario | Público |
+| POST | `/api/auth/firebase` | App móvil: cambia el ID token de Firebase (`{"id_token": "..."}`) por el token de BioCompost; misma respuesta que `/login` | Público |
 | GET | `/api/auth/me` | Usuario de la sesión actual | Todos |
+
+> **Inicio de sesión de la app móvil (Firebase).** La app Android inicia sesión con Firebase Authentication
+> y envía el `id_token` a `POST /api/auth/firebase`. La API lo verifica con `firebase-admin` y busca el
+> correo en la tabla `USUARIOS`: los permisos siguen saliendo del rol guardado en Oracle. Respuestas:
+> **401** token de Firebase inválido o expirado; **403** correo no verificado, no registrado en BioCompost o
+> usuario inactivo; **503** el servidor no tiene configurada la llave de Firebase (`FIREBASE_CREDENTIALS_FILE`
+> o `FIREBASE_CREDENTIALS`, ver `.env.example`). Sin esa llave el resto de la API funciona normalmente.
+> Configuración paso a paso: `movil/README.md`.
 
 ## Usuarios y roles
 
@@ -94,7 +103,7 @@ Todas las rutas (excepto login y salud) requieren el encabezado `Authorization: 
 | 409 | Conflicto con datos existentes | NIT duplicado, eliminar proveedor con historial |
 | 422 | Datos con formato o rango inválido (validación) | Peso negativo, fecha futura |
 | 500 | Error interno (sin detalles técnicos para el usuario) | — |
-| 503 | La base de datos no está disponible | Oracle apagado |
+| 503 | La base de datos no está disponible / Firebase no configurado en el servidor | Oracle apagado |
 
 ## Formato de errores
 

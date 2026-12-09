@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Logo de BioCompost: conversión de frontend/assets/logo.svg (viewBox 0 0 64 64) a VectorDrawable.
+    Círculo verde, hoja verde claro y trazo color tierra. Sin android:tint para conservar sus colores
+    (se usa también como ícono de la app en el AndroidManifest).
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- <circle cx="32" cy="32" r="30" fill="#2f7d4a"/> -->
+    <path
+        android:fillColor="#2F7D4A"
+        android:pathData="M2,32a30,30 0,1 0,60 0a30,30 0,1 0,-60 0z" />
+    <!-- Hoja -->
+    <path
+        android:fillColor="#E8F3EC"
+        android:pathData="M46,16c-15,0 -26,7 -26,20 0,4 1,7 3,10 2,-9 8,-16 17,-20 -7,5 -12,12 -13,21 2,1 5,1 7,1 11,0 16,-10 12,-32z" />
+    <!-- Trazo de tierra (stroke-width 3, puntas redondeadas) -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M14,46c3,1 8,1 12,-1"
+        android:strokeColor="#C99A63"
+        android:strokeLineCap="round"
+        android:strokeWidth="3" />
+</vector>

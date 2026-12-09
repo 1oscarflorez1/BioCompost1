@@ -10,6 +10,8 @@ oracledb>=2.4
 # Seguridad: tokens JWT y cifrado de contraseñas
 pyjwt>=2.8
 bcrypt>=4.1
+# Verifica el inicio de sesión de la app móvil hecho con Firebase Authentication
+firebase-admin>=6.5
 
 # Pruebas
 pytest>=8.0

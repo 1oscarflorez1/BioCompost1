@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Textos del módulo Recolecciones (responsable: Oscar Florez).
+    Prefijos: recolecciones_ (lista y filtros) y recoleccion_ (una recolección: tarjeta, eliminar y formulario).
+    Los mensajes de validación del formulario están en RecoleccionValidador (Java puro, se prueba con JUnit).
+
+    Los textos con %1$s, %2$s... reciben datos desde el código, por ejemplo:
+        getString(R.string.recoleccion_pila, "PILA-003")  ->  "Pila PILA-003"
+-->
+<resources>
+
+    <!-- ===== Lista (fragment_recolecciones.xml): búsqueda y filtros con chips ===== -->
+    <string name="recolecciones_buscar_hint">Buscar por proveedor o municipio</string>
+    <string name="recolecciones_filtro_autor_descripcion">Filtrar por quién registró la recolección</string>
+    <string name="recolecciones_filtro_todas">Todas</string>
+    <string name="recolecciones_filtro_mias">Mías</string>
+    <string name="recolecciones_filtro_clasificacion_descripcion">Filtrar las recolecciones por clasificación</string>
+    <string name="recolecciones_clasificacion_todas">Todas</string>
+    <string name="recolecciones_clasificacion_apto">Apto</string>
+    <string name="recolecciones_clasificacion_condicionado">Condicionado</string>
+    <string name="recolecciones_clasificacion_rechazado">Rechazado</string>
+
+    <!-- Botón flotante y aviso al tocar una recolección de otro usuario -->
+    <string name="recolecciones_nueva">Nueva recolección</string>
+    <string name="recolecciones_solo_editar_propias">Solo puedes editar las recolecciones que registraste</string>
+
+    <!--
+        Lista vacía. Hay dos casos distintos:
+          - la API no devolvió ninguna recolección (vacio_titulo / vacio_mensaje);
+          - la API sí devolvió, pero ninguna cumple los filtros elegidos (los demás textos).
+        StateViewHelper recibe el id del texto, por eso hay un título por cada filtro.
+    -->
+    <string name="recolecciones_vacio_titulo">Aún no hay recolecciones</string>
+    <string name="recolecciones_vacio_mensaje">Registra la primera con el botón Nueva recolección o desliza hacia abajo para actualizar.</string>
+    <string name="recolecciones_vacio_mias_titulo">Aún no has registrado recolecciones</string>
+    <string name="recolecciones_vacio_mias_mensaje">Las que registres aparecerán aquí. Toca Todas para ver las de todo el equipo.</string>
+    <string name="recolecciones_vacio_mias_clasificacion_titulo">No tienes recolecciones con esa clasificación</string>
+    <string name="recolecciones_vacio_mias_clasificacion_mensaje">Elige otra clasificación o toca Todas para ver las de todo el equipo.</string>
+    <string name="recolecciones_vacio_apto_titulo">No hay recolecciones aptas</string>
+    <string name="recolecciones_vacio_condicionado_titulo">No hay recolecciones condicionadas</string>
+    <string name="recolecciones_vacio_rechazado_titulo">No hay recolecciones rechazadas</string>
+    <string name="recolecciones_vacio_busqueda_titulo">Ninguna recolección coincide con la búsqueda</string>
+    <string name="recolecciones_vacio_busqueda_mensaje">Revisa el nombre del proveedor o del municipio, o cambia los filtros.</string>
+    <string name="recolecciones_vacio_clasificacion_mensaje">Elige otra clasificación o desliza hacia abajo para actualizar.</string>
+
+    <!-- ===== Tarjeta de una recolección (item_recoleccion.xml) ===== -->
+    <!-- "15/10/2026 · Frutas" -->
+    <string name="recoleccion_fecha_tipo">%1$s · %2$s</string>
+    <!-- "Pila PILA-003" -->
+    <string name="recoleccion_pila">Pila %1$s</string>
+    <string name="recoleccion_sin_pila">Sin pila</string>
+    <!-- "Registró: Carlos Rodríguez" -->
+    <string name="recoleccion_recolector">Registró: %1$s</string>
+    <string name="recoleccion_editar">Editar recolección</string>
+    <string name="recoleccion_eliminar">Eliminar recolección</string>
+    <!-- Lo lee TalkBack en los botones de solo ícono: "Editar la recolección de Galería Alameda del 15/10/2026" -->
+    <string name="recoleccion_editar_descripcion">Editar la recolección de %1$s del %2$s</string>
+    <string name="recoleccion_eliminar_descripcion">Eliminar la recolección de %1$s del %2$s</string>
+
+    <!-- ===== Eliminar (solo administrador) ===== -->
+    <string name="recoleccion_eliminar_titulo">¿Eliminar la recolección?</string>
+    <!-- "Se eliminará la recolección de 320,5 kg de Galería Alameda del 15/10/2026. ..." -->
+    <string name="recoleccion_eliminar_mensaje">Se eliminará la recolección de %1$s de %2$s del %3$s. Esta acción no se puede deshacer.</string>
+    <string name="recoleccion_eliminada">Recolección eliminada</string>
+    <string name="recoleccion_error_eliminar">No fue posible eliminar la recolección</string>
+
+    <!-- ===== Formulario (fragment_recoleccion_form.xml) ===== -->
+    <!-- Título de la barra superior al editar (al registrar se usa nav_nueva_recoleccion) -->
+    <string name="recoleccion_titulo_editar">Editar recolección</string>
+
+    <string name="recoleccion_campo_proveedor">Proveedor</string>
+    <string name="recoleccion_ayuda_proveedor">Punto de origen del residuo</string>
+    <!-- Opción del desplegable de proveedores: "Galería Alameda (Cali)" -->
+    <string name="recoleccion_opcion_proveedor">%1$s (%2$s)</string>
+    <!-- Solo al editar, si el proveedor de la recolección ya fue desactivado: "Galería Alameda (Cali) · inactivo" -->
+    <string name="recoleccion_opcion_proveedor_inactivo">%1$s · inactivo</string>
+
+    <string name="recoleccion_campo_fecha">Fecha de recolección</string>
+    <string name="recoleccion_elegir_fecha">Elegir la fecha de recolección</string>
+
+    <string name="recoleccion_campo_peso">Peso en báscula</string>
+    <string name="recoleccion_ayuda_peso">Mayor que 0 y hasta 50000 kg</string>
+    <string name="recoleccion_sufijo_kg">kg</string>
+
+    <string name="recoleccion_campo_tipo_residuo">Tipo de residuo</string>
+
+    <string name="recoleccion_campo_clasificacion">Clasificación</string>
+    <string name="recoleccion_ayuda_clasificacion">Si no es Apto, escribe el motivo en las observaciones</string>
+
+    <string name="recoleccion_campo_pila">Pila de destino</string>
+    <string name="recoleccion_ayuda_pila">Opcional. Solo pilas que aún no han finalizado</string>
+    <string name="recoleccion_ayuda_pila_rechazado">Un residuo rechazado no ingresa a ninguna pila</string>
+    <!-- Opción del desplegable de pilas: "PILA-003 · Termofílica" -->
+    <string name="recoleccion_opcion_pila">%1$s · %2$s</string>
+
+    <!-- El hint cambia según la clasificación: con Condicionado o Rechazado el motivo es obligatorio -->
+    <string name="recoleccion_campo_observaciones">Observaciones (opcional)</string>
+    <string name="recoleccion_campo_motivo">Motivo de la clasificación (obligatorio)</string>
+
+    <string name="recoleccion_registrar">Registrar recolección</string>
+    <string name="recoleccion_guardar_cambios">Guardar cambios</string>
+
+    <!-- Estados de la carga del formulario (StateViewHelper) -->
+    <string name="recoleccion_sin_proveedores_titulo">No hay proveedores activos</string>
+    <string name="recoleccion_sin_proveedores_mensaje">Para registrar una recolección debe haber al menos un proveedor activo. Pide al administrador que lo active en la aplicación web.</string>
+    <string name="recoleccion_no_encontrada">La recolección ya no existe. Vuelve a la lista y actualízala.</string>
+
+    <!-- Resultado de guardar: la lista lo muestra en un Snackbar (ResultadoNavegacion) -->
+    <string name="recoleccion_registrada">Recolección registrada</string>
+    <string name="recoleccion_actualizada">Recolección actualizada</string>
+    <string name="recoleccion_error_guardar">No fue posible guardar la recolección</string>
+    <string name="recoleccion_error_peso_numero">Escribe un número válido, por ejemplo 320,5</string>
+    <string name="recoleccion_error_peso_miles">Escribe el peso sin puntos de miles, por ejemplo 1250 o 1250,5</string>
+
+</resources>

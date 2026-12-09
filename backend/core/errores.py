@@ -44,6 +44,12 @@ class Conflicto(ErrorAplicacion):
     codigo_http = 409
 
 
+class ServicioNoDisponible(ErrorAplicacion):
+    """Un servicio externo que necesita la API (por ejemplo Firebase) no está configurado o no responde."""
+
+    codigo_http = 503
+
+
 # ---------------------------------------------------------------------------
 # Traducción de errores de Oracle (restricciones de integridad)
 # ---------------------------------------------------------------------------

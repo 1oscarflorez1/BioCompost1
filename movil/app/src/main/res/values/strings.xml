@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Textos comunes de la app (base). Aquí solo van nombres SIN prefijo de pantalla:
+    app_name, nav_*, menu_*, estado_*, error_*, accion_* y sesion_expirada.
+    Cada módulo agrega sus textos con su propio prefijo (login_, dashboard_, recoleccion_, pila_, lote_, reporte_...)
+    para no chocar al unir ramas.
+-->
+<resources>
+
+    <string name="app_name">BioCompost</string>
+
+    <!-- ===== Navegación: títulos de la barra superior y de la barra inferior ===== -->
+    <string name="nav_inicio">Inicio</string>
+    <string name="nav_recolecciones">Recolecciones</string>
+    <string name="nav_pilas">Pilas</string>
+    <string name="nav_lotes">Lotes</string>
+    <string name="nav_reportes">Reportes</string>
+    <string name="nav_perfil">Mi perfil</string>
+    <string name="nav_login">Iniciar sesión</string>
+    <string name="nav_nueva_recoleccion">Nueva recolección</string>
+    <string name="nav_detalle_pila">Detalle de la pila</string>
+    <string name="nav_registrar_monitoreo">Registrar medición</string>
+    <string name="nav_detalle_lote">Detalle del lote</string>
+    <string name="nav_nuevo_lote">Nuevo lote</string>
+
+    <!-- ===== Menú de la barra superior ===== -->
+    <string name="menu_perfil">Mi perfil</string>
+    <string name="menu_cerrar_sesion">Cerrar sesión</string>
+
+    <!-- ===== Estados de carga (view_state.xml + StateViewHelper) ===== -->
+    <string name="estado_cargando">Cargando…</string>
+    <string name="estado_despertando">Despertando el servidor, puede tardar hasta un minuto…</string>
+    <string name="estado_reintentar">Reintentar</string>
+    <string name="estado_sin_red_titulo">Sin conexión</string>
+    <string name="estado_error_titulo">No se pudo cargar la información</string>
+    <string name="estado_vacio_titulo_generico">No hay datos para mostrar</string>
+    <string name="estado_vacio_mensaje_generico">Cuando haya registros aparecerán aquí</string>
+
+    <!-- ===== Títulos de error según el tipo (el mensaje lo envía el backend en español) ===== -->
+    <string name="error_servidor_dormido_titulo">El servidor está despertando</string>
+    <string name="error_sesion_titulo">Sesión expirada</string>
+    <string name="error_prohibido_titulo">Acceso restringido</string>
+    <string name="error_no_encontrado_titulo">Registro no encontrado</string>
+    <string name="error_conflicto_titulo">Conflicto con los datos</string>
+    <string name="error_validacion_titulo">Datos no válidos</string>
+    <string name="error_regla_negocio_titulo">Operación no permitida</string>
+    <string name="error_bd_titulo">Servicio no disponible</string>
+
+    <!-- ===== Sesión ===== -->
+    <string name="sesion_expirada">Tu sesión expiró. Inicia sesión de nuevo</string>
+
+    <!-- ===== Acciones comunes (botones y diálogos) ===== -->
+    <string name="accion_aceptar">Aceptar</string>
+    <string name="accion_cancelar">Cancelar</string>
+    <string name="accion_guardar">Guardar</string>
+    <string name="accion_editar">Editar</string>
+    <string name="accion_eliminar">Eliminar</string>
+    <string name="accion_cerrar">Cerrar</string>
+
+</resources>

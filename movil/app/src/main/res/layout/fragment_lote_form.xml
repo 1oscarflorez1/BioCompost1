@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Formulario "Nuevo lote" (LoteFormFragment, solo administrador).
+      - Raíz CoordinatorLayout con dos hijos que se turnan (StateViewHelper):
+          1. NestedScrollView "contenido" con el formulario (así el teclado no tapa los campos).
+          2. <include> "estado": "Cargando…" o error mientras se piden las pilas.
+        Con CoordinatorLayout los Snackbar aparecen dentro de la pantalla (sobre la barra inferior).
+      - Los desplegables (pila, calidad y estado) son ExposedDropdownMenu: no se escribe en ellos
+        (inputType="none") y saveEnabled="false" porque lo elegido lo guarda el ViewModel.
+      - La fecha no se escribe: al tocar el campo o el ícono se abre el calendario (FormUtil.elegirFecha).
+      - Cada campo es un TextInputLayout para poder marcar su error con setError().
+-->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.lotes.LoteFormFragment">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/contenido"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/margen_pantalla">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/lote_form_subtitulo"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textColor="?attr/colorOnSurfaceVariant" />
+
+            <!-- Aviso cuando ninguna pila está en maduración o finalizada (Guardar queda deshabilitado) -->
+            <LinearLayout
+                android:id="@+id/grupo_sin_pilas"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_m"
+                android:background="@drawable/pantalla_fondo_alerta"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="12dp"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_alerta"
+                    app:tint="@color/alerta_texto" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:accessibilityLiveRegion="polite"
+                        android:text="@string/lote_sin_pilas"
+                        android:textAppearance="?attr/textAppearanceTitleSmall"
+                        android:textColor="@color/alerta_texto"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/lote_sin_pilas_ayuda"
+                        android:textAppearance="?attr/textAppearanceBodySmall"
+                        android:textColor="@color/alerta_texto" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- ===== Pila de origen (solo MADURACION o FINALIZADA) ===== -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_pila"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_m"
+                android:hint="@string/lote_campo_pila"
+                app:helperText="@string/lote_pila_ayuda">
+
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    android:id="@+id/campo_pila"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none"
+                    android:saveEnabled="false"
+                    tools:text="P-2026-03 - Maduración" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- ===== Código del lote (se envía en mayúsculas) ===== -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_codigo"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_s"
+                android:hint="@string/lote_campo_codigo"
+                app:counterEnabled="true"
+                app:counterMaxLength="20"
+                app:helperText="@string/lote_codigo_ayuda">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_codigo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:imeOptions="actionNext"
+                    android:importantForAutofill="no"
+                    android:inputType="textCapCharacters|textNoSuggestions"
+                    android:maxLength="20"
+                    android:maxLines="1" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- ===== Fecha de producción: se elige en el calendario (no se escribe) ===== -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_fecha"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_s"
+                android:hint="@string/lote_fecha_produccion"
+                app:endIconContentDescription="@string/lote_elegir_fecha"
+                app:endIconDrawable="@drawable/ic_calendario"
+                app:endIconMode="custom">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_fecha"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:cursorVisible="false"
+                    android:focusable="false"
+                    android:importantForAutofill="no"
+                    android:inputType="none"
+                    android:longClickable="false"
+                    android:saveEnabled="false"
+                    tools:text="07/12/2026" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- ===== Kilos producidos (acepta coma o punto decimal) ===== -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_kilos"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_s"
+                android:hint="@string/lote_campo_kilos"
+                app:suffixText="@string/lote_sufijo_kg">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_kilos"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:digits="0123456789.,"
+                    android:imeOptions="actionDone"
+                    android:importantForAutofill="no"
+                    android:inputType="numberDecimal"
+                    android:maxLines="1" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- ===== Calidad y estado (lado a lado) ===== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_s"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/til_calidad"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:hint="@string/lote_campo_calidad">
+
+                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                        android:id="@+id/campo_calidad"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="none"
+                        android:saveEnabled="false"
+                        tools:text="Estándar" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/til_estado"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:hint="@string/lote_campo_estado">
+
+                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                        android:id="@+id/campo_estado"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="none"
+                        android:saveEnabled="false"
+                        tools:text="Disponible" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+            </LinearLayout>
+
+            <!-- ===== Observaciones (opcional, máximo 400 caracteres) ===== -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_observaciones"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_s"
+                android:hint="@string/lote_campo_observaciones"
+                app:counterEnabled="true"
+                app:counterMaxLength="400">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_observaciones"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top|start"
+                    android:importantForAutofill="no"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:maxLength="400"
+                    android:minLines="2" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- ===== Guardar (se deshabilita y aparece el progreso mientras se envía) ===== -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_guardar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_l"
+                android:minHeight="56dp"
+                android:text="@string/lote_guardar" />
+
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:id="@+id/progreso_guardar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/espacio_m"
+                android:indeterminate="true"
+                android:visibility="gone"
+                tools:visibility="visible" />
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- "Cargando…" o error mientras se piden las pilas (lo controla StateViewHelper) -->
+    <include
+        android:id="@+id/estado"
+        layout="@layout/view_state"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

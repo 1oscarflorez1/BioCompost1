@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Formulario para registrar una medición de una pila (MonitoreoFormFragment, solo administrador).
+      - CoordinatorLayout raíz con dos hijos que se turnan (StateViewHelper): el formulario ("contenido")
+        y view_state mientras carga la pila (la cabecera, la fecha de inicio y la fase vienen de ella).
+        Con CoordinatorLayout los Snackbar aparecen dentro de la pantalla (sobre la barra inferior).
+      - Los TextInputLayout son hijos directos del LinearLayout del formulario: el fragment usa su
+        posición (getTop) para desplazarse hasta el primer campo con error.
+      - La fecha no se escribe: el campo no es editable y al tocarlo (o el ícono) se abre el calendario.
+      - Los números aceptan coma o punto decimal (android:digits); FormUtil.decimal() lee ambos.
+-->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.pilas.MonitoreoFormFragment">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/contenido"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:padding="@dimen/margen_pantalla">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- ===== Cabecera: la pila ===== -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_pila"
+                style="@style/Widget.Material3.CardView.Filled"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/espacio_m">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/monitoreo_pila"
+                        android:textAppearance="?attr/textAppearanceLabelLarge"
+                        android:textColor="?attr/colorOnSurfaceVariant" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/espacio_xs"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/txt_codigo"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textAppearance="?attr/textAppearanceTitleLarge"
+                            tools:text="P-2026-07" />
+
+                        <!-- Chip de solo lectura: ColoresFase.pintarChip le pone color y nombre -->
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chip_fase"
+                            style="@style/Widget.Material3.Chip.Assist"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/espacio_s"
+                            android:checkable="false"
+                            android:clickable="false"
+                            android:focusable="false"
+                            android:textAppearance="?attr/textAppearanceLabelMedium"
+                            app:chipMinHeight="28dp"
+                            app:ensureMinTouchTargetSize="false"
+                            tools:text="Termofílica" />
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/txt_inicio"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/espacio_xs"
+                        android:textAppearance="?attr/textAppearanceBodyMedium"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        tools:text="Inicio 05/10/2026 · 63 días" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Aviso: la pila está finalizada (Guardar queda deshabilitado) -->
+            <LinearLayout
+                android:id="@+id/aviso_finalizada"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/pantalla_fondo_alerta"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="12dp"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_alerta"
+                    app:tint="@color/alerta_texto" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:text="@string/monitoreo_aviso_finalizada"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="@color/alerta_texto" />
+
+            </LinearLayout>
+
+            <!-- ===== Fecha de la medición (calendario; no se escribe) ===== -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_fecha"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_m"
+                android:hint="@string/monitoreo_campo_fecha"
+                app:endIconContentDescription="@string/monitoreo_elegir_fecha"
+                app:endIconDrawable="@drawable/ic_calendario"
+                app:endIconMode="custom">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_fecha"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:cursorVisible="false"
+                    android:focusable="false"
+                    android:inputType="none"
+                    tools:text="07/12/2026" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- ===== Temperatura (obligatoria) ===== -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_temperatura"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="@string/monitoreo_temperatura"
+                app:helperText="@string/monitoreo_ayuda_temperatura"
+                app:suffixText="@string/monitoreo_sufijo_temperatura">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_temperatura"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:digits="0123456789.,"
+                    android:imeOptions="actionNext"
+                    android:inputType="numberDecimal"
+                    android:maxLength="6" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- ===== Humedad (obligatoria) ===== -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_humedad"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="@string/monitoreo_humedad"
+                app:helperText="@string/monitoreo_ayuda_humedad"
+                app:suffixText="@string/monitoreo_sufijo_humedad">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_humedad"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:digits="0123456789.,"
+                    android:imeOptions="actionNext"
+                    android:inputType="numberDecimal"
+                    android:maxLength="6" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- ===== pH (opcional) ===== -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_ph"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="@string/monitoreo_campo_ph"
+                app:helperText="@string/monitoreo_ayuda_ph">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_ph"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:digits="0123456789.,"
+                    android:imeOptions="actionNext"
+                    android:inputType="numberDecimal"
+                    android:maxLength="6" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- ===== Volteo: "S" si está activado, "N" si no ===== -->
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/switch_volteo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_s"
+                android:text="@string/monitoreo_campo_volteo"
+                android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+            <!-- ===== Observaciones (opcional, máximo 400 caracteres) ===== -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_observaciones"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_s"
+                android:hint="@string/monitoreo_campo_observaciones"
+                app:counterEnabled="true"
+                app:counterMaxLength="400">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_observaciones"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top|start"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:maxLength="400"
+                    android:minLines="2" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- ===== Guardar (con progreso mientras se envía) ===== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_m"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.google.android.material.progressindicator.CircularProgressIndicator
+                    android:id="@+id/progreso_guardar"
+                    style="@style/Widget.Material3.CircularProgressIndicator.Small"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/espacio_m"
+                    android:contentDescription="@string/monitoreo_guardando"
+                    android:indeterminate="true"
+                    android:visibility="gone"
+                    tools:visibility="visible" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_guardar"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/monitoreo_guardar" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Estados de la pantalla mientras carga la pila: cargando / vacío / error (StateViewHelper) -->
+    <include
+        android:id="@+id/estado"
+        layout="@layout/view_state"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

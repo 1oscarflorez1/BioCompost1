@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "279946555276",
+    "project_id": "biocompost-3e80d",
+    "storage_bucket": "biocompost-3e80d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:279946555276:android:ada382956832e630d270a9",
+        "android_client_info": {
+          "package_name": "com.biocompost.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDQ4pOR7D5Z9PyozJUbMOuWEuQOuSXaU_M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

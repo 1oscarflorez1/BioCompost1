@@ -1,0 +1,437 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Reportes (pestaña inferior). Sigue el patrón de fragment_dashboard.xml:
+      - FrameLayout raíz con dos hijos que se turnan (los controla el StateViewHelper principal):
+          1. SwipeRefreshLayout > NestedScrollView "contenido" (los datos).
+          2. <include> "estado": cargando / vacío / error del CONSOLIDADO MENSUAL.
+      - La sección "Aporte por proveedor" tiene su PROPIO estado en línea (<include> "estado_proveedores"),
+        que solo oculta la lista de proveedores: el consolidado sigue visible mientras ese reporte carga o falla.
+      - Cada reporte tiene su botón "Descargar" junto al título: guarda en CSV lo que está en pantalla.
+      - Las listas son RecyclerView con nestedScrollingEnabled="false" porque el desplazamiento lo
+        hace el NestedScrollView.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.reportes.ReportesFragment">
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipe_refresh"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/contenido"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:padding="@dimen/margen_pantalla">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- ===== Año del reporte (desplegable) ===== -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/til_anio"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/reportes_anio">
+
+                    <!--
+                        inputType="none": el año solo se elige de la lista (no se escribe).
+                        saveEnabled="false": el año lo guarda el ViewModel. Así, al girar la pantalla,
+                        Android no restaura el texto viejo ni filtra la lista dejando un solo año.
+                    -->
+                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                        android:id="@+id/campo_anio"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="none"
+                        android:saveEnabled="false"
+                        tools:text="2026" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- ===== Consolidado mensual ===== -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/espacio_l"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_reportes"
+                        app:tint="?attr/colorPrimary" />
+
+                    <!-- "Consolidado mensual 2026": el año sale de la respuesta de la API -->
+                    <TextView
+                        android:id="@+id/txt_consolidado_titulo"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/espacio_s"
+                        android:layout_weight="1"
+                        android:textAppearance="?attr/textAppearanceTitleMedium"
+                        tools:text="Consolidado mensual 2026" />
+
+                    <!-- Descarga en CSV lo que está en pantalla (se habilita cuando el reporte tiene datos) -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_descargar_mensual"
+                        style="@style/Widget.Material3.Button.TextButton.Icon"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/espacio_s"
+                        android:contentDescription="@string/reportes_descargar_mensual_descripcion"
+                        android:enabled="false"
+                        android:text="@string/reportes_descargar"
+                        app:icon="@drawable/ic_descargar" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/txt_explicacion"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/espacio_xs"
+                    android:text="@string/reportes_explicacion_desviadas"
+                    android:textAppearance="?attr/textAppearanceBodySmall"
+                    android:textColor="?attr/colorOnSurfaceVariant" />
+
+                <!-- Totales del año (mismo estilo de las tarjetas de indicadores del dashboard) -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/card_totales"
+                    style="@style/Widget.Material3.CardView.Filled"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/espacio_m">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/espacio_m">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/reportes_total_desviadas"
+                            android:textAppearance="?attr/textAppearanceLabelLarge"
+                            android:textColor="?attr/colorOnSurfaceVariant" />
+
+                        <TextView
+                            android:id="@+id/txt_total_desviadas"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/espacio_xs"
+                            android:maxLines="1"
+                            android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                            android:textColor="?attr/colorPrimary"
+                            android:textStyle="bold"
+                            tools:text="40,37 t" />
+
+                        <com.google.android.material.divider.MaterialDivider
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/espacio_m" />
+
+                        <!-- Fila 1: recolecciones y toneladas rechazadas -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/espacio_m"
+                            android:baselineAligned="false"
+                            android:orientation="horizontal">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/reportes_total_recolecciones"
+                                    android:textAppearance="?attr/textAppearanceLabelMedium"
+                                    android:textColor="?attr/colorOnSurfaceVariant" />
+
+                                <TextView
+                                    android:id="@+id/txt_total_recolecciones"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                                    tools:text="152" />
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical"
+                                android:paddingStart="@dimen/espacio_m">
+
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/reportes_total_rechazadas"
+                                    android:textAppearance="?attr/textAppearanceLabelMedium"
+                                    android:textColor="?attr/colorOnSurfaceVariant" />
+
+                                <TextView
+                                    android:id="@+id/txt_total_rechazadas"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                                    tools:text="1,2 t" />
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                        <!-- Fila 2: lotes producidos y kilos de abono -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/espacio_m"
+                            android:baselineAligned="false"
+                            android:orientation="horizontal">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/reportes_total_lotes"
+                                    android:textAppearance="?attr/textAppearanceLabelMedium"
+                                    android:textColor="?attr/colorOnSurfaceVariant" />
+
+                                <TextView
+                                    android:id="@+id/txt_total_lotes"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                                    tools:text="8" />
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical"
+                                android:paddingStart="@dimen/espacio_m">
+
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/reportes_total_abono"
+                                    android:textAppearance="?attr/textAppearanceLabelMedium"
+                                    android:textColor="?attr/colorOnSurfaceVariant" />
+
+                                <TextView
+                                    android:id="@+id/txt_total_abono"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                                    tools:text="5.420 kg" />
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Detalle por mes (solo los meses con movimiento, en el orden de la API) -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/card_meses"
+                    style="@style/Widget.Material3.CardView.Outlined"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/espacio_m">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingStart="@dimen/espacio_m"
+                        android:paddingTop="@dimen/espacio_m"
+                        android:paddingEnd="@dimen/espacio_m"
+                        android:paddingBottom="@dimen/espacio_xs">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_calendario"
+                                app:tint="?attr/colorPrimary" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/espacio_s"
+                                android:layout_weight="1"
+                                android:text="@string/reportes_meses_titulo"
+                                android:textAppearance="?attr/textAppearanceTitleSmall" />
+
+                        </LinearLayout>
+
+                        <!-- Reemplaza la lista cuando el año no tiene meses con movimiento -->
+                        <TextView
+                            android:id="@+id/txt_sin_meses"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/espacio_s"
+                            android:layout_marginBottom="@dimen/espacio_s"
+                            android:textAppearance="?attr/textAppearanceBodyMedium"
+                            android:textColor="?attr/colorOnSurfaceVariant"
+                            android:visibility="gone"
+                            tools:text="Sin movimientos en 2026" />
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/rv_meses"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/espacio_xs"
+                            android:nestedScrollingEnabled="false"
+                            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                            tools:itemCount="3"
+                            tools:listitem="@layout/item_reporte_mes" />
+
+                    </LinearLayout>
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- ===== Aporte por proveedor ===== -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/espacio_l"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_recolecciones"
+                        app:tint="?attr/colorPrimary" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/espacio_s"
+                        android:layout_weight="1"
+                        android:text="@string/reportes_proveedores_titulo"
+                        android:textAppearance="?attr/textAppearanceTitleMedium" />
+
+                    <!-- Descarga en CSV lo que está en pantalla (se habilita cuando el reporte tiene datos) -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_descargar_proveedores"
+                        style="@style/Widget.Material3.Button.TextButton.Icon"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/espacio_s"
+                        android:contentDescription="@string/reportes_descargar_proveedores_descripcion"
+                        android:enabled="false"
+                        android:text="@string/reportes_descargar"
+                        app:icon="@drawable/ic_descargar" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/espacio_xs"
+                    android:text="@string/reportes_proveedores_descripcion"
+                    android:textAppearance="?attr/textAppearanceBodySmall"
+                    android:textColor="?attr/colorOnSurfaceVariant" />
+
+                <!-- Rango de fechas: al tocarlo se abre el calendario de rango (MaterialDatePicker) -->
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_rango"
+                    style="@style/Widget.Material3.Chip.Assist"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/espacio_s"
+                    app:chipIcon="@drawable/ic_calendario"
+                    app:chipIconTint="?attr/colorPrimary"
+                    tools:text="01/01/2026 – 07/12/2026" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/card_proveedores"
+                    style="@style/Widget.Material3.CardView.Outlined"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/espacio_s">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingStart="@dimen/espacio_m"
+                        android:paddingTop="@dimen/espacio_xs"
+                        android:paddingEnd="@dimen/espacio_m"
+                        android:paddingBottom="@dimen/espacio_xs">
+
+                        <!--
+                            Estado en línea de esta sección (cargando / vacío / error con Reintentar).
+                            Lo controla un segundo StateViewHelper que solo oculta rv_proveedores.
+                        -->
+                        <include
+                            android:id="@+id/estado_proveedores"
+                            layout="@layout/view_state"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/rv_proveedores"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:nestedScrollingEnabled="false"
+                            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                            tools:itemCount="3"
+                            tools:listitem="@layout/item_reporte_proveedor" />
+
+                    </LinearLayout>
+
+                </com.google.android.material.card.MaterialCardView>
+
+            </LinearLayout>
+
+        </androidx.core.widget.NestedScrollView>
+
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+    <!-- Estado de toda la pantalla: cargando / vacío / error del consolidado mensual (StateViewHelper) -->
+    <include
+        android:id="@+id/estado"
+        layout="@layout/view_state"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+</FrameLayout>
