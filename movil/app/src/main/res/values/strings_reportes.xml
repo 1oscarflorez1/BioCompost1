@@ -50,13 +50,19 @@
     <string name="reportes_descargar_mensual_descripcion">Descargar el consolidado mensual en un archivo CSV</string>
     <string name="reportes_descargar_proveedores_descripcion">Descargar el aporte por proveedor del rango elegido en un archivo CSV</string>
     <string name="reportes_descarga_sin_datos">No hay datos para descargar</string>
-    <!-- Android 10+: el archivo queda directo en la carpeta Descargas -->
-    <string name="reportes_descarga_guardada_descargas">Reporte guardado en Descargas</string>
-    <!-- Android 7-9: el archivo queda donde el usuario eligió en "Guardar como" -->
+    <!-- Diálogo al terminar de guardar: Abrir / Compartir / Cerrar -->
     <string name="reportes_descarga_guardada">Reporte guardado</string>
+    <!-- Android 10+: el archivo queda directo en la carpeta Descargas -->
+    <string name="reportes_descarga_mensaje_descargas">El archivo CSV quedó en la carpeta Descargas. Puedes abrirlo en Excel u Hojas de cálculo, o compartirlo por WhatsApp, correo o Drive.</string>
+    <!-- Android 7-9: el archivo queda donde el usuario eligió en "Guardar como" -->
+    <string name="reportes_descarga_mensaje">El archivo CSV quedó donde lo guardaste. Puedes abrirlo en Excel u Hojas de cálculo, o compartirlo por WhatsApp, correo o Drive.</string>
     <string name="reportes_descarga_abrir">Abrir</string>
+    <string name="reportes_descarga_compartir">Compartir</string>
+    <string name="reportes_descarga_cerrar">Cerrar</string>
+    <string name="reportes_descarga_titulo_compartir">Reporte de BioCompost</string>
     <string name="reportes_descarga_error">No se pudo guardar el reporte. Inténtalo de nuevo.</string>
-    <string name="reportes_descarga_sin_app_abrir">No hay una aplicación para abrir archivos CSV</string>
+    <string name="reportes_descarga_sin_app_abrir">No hay una aplicación para abrir archivos CSV. Puedes compartirlo.</string>
+    <string name="reportes_descarga_sin_app_compartir">No hay una aplicación para compartir el archivo</string>
     <string name="reportes_descarga_sin_selector">Este celular no tiene una aplicación para elegir dónde guardar el archivo</string>
 
 </resources>

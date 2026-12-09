@@ -11,6 +11,7 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.core.util.Pair;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
@@ -30,6 +31,7 @@ import com.biocompost.app.util.Formatos;
 import com.biocompost.app.util.Resource;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.datepicker.CalendarConstraints;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.datepicker.DateValidatorPointBackward;
 import com.google.android.material.datepicker.MaterialDatePicker;
 import com.google.android.material.divider.MaterialDividerItemDecoration;
@@ -67,6 +69,10 @@ public class ReportesFragment extends Fragment {
 
     /** Años del desplegable, en el mismo orden en que se muestran (la posición tocada indica el año). */
     private final List<Integer> opcionesAnio = new ArrayList<>();
+
+    /** Diálogo "Reporte guardado" (Abrir / Compartir): se cierra con la vista para no filtrar la ventana. */
+    @Nullable
+    private AlertDialog dialogoDescarga;
 
     /**
      * Android 7-9: selector "Guardar como" del sistema para el CSV. Se registra como campo (antes de
@@ -352,7 +358,10 @@ public class ReportesFragment extends Fragment {
         }
     }
 
-    /** Snackbar con el resultado; si se guardó, ofrece "Abrir" el archivo. */
+    /**
+     * Resultado de la descarga. Si se guardó, un diálogo ofrece "Abrir" (Excel, Hojas de cálculo...)
+     * o "Compartir" (WhatsApp, Gmail, Drive...). Si falló, un Snackbar con el error.
+     */
     private void mostrarResultadoDescarga(Event<ReportesViewModel.ResultadoDescarga> evento) {
         ReportesViewModel.ResultadoDescarga resultado = evento != null ? evento.obtenerSiNoSeUso() : null;
         if (resultado == null || binding == null) {
@@ -363,15 +372,39 @@ public class ReportesFragment extends Fragment {
             mostrarMensaje(getString(R.string.reportes_descarga_error));
             return;
         }
-        Snackbar.make(binding.getRoot(), resultado.enDescargas
-                        ? R.string.reportes_descarga_guardada_descargas : R.string.reportes_descarga_guardada,
-                        Snackbar.LENGTH_LONG)
-                .setAction(R.string.reportes_descarga_abrir, v -> {
-                    if (!DescargaArchivos.abrir(v.getContext(), uri, DescargaArchivos.MIME_CSV) && binding != null) {
-                        mostrarMensaje(getString(R.string.reportes_descarga_sin_app_abrir));
-                    }
-                })
+        cerrarDialogoDescarga();
+        dialogoDescarga = new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.reportes_descarga_guardada)
+                .setMessage(resultado.enDescargas
+                        ? R.string.reportes_descarga_mensaje_descargas : R.string.reportes_descarga_mensaje)
+                .setPositiveButton(R.string.reportes_descarga_abrir, (d, w) -> abrirArchivo(uri))
+                .setNeutralButton(R.string.reportes_descarga_compartir, (d, w) -> compartirArchivo(uri))
+                .setNegativeButton(R.string.reportes_descarga_cerrar, null)
                 .show();
+    }
+
+    /** Abre el CSV; si no hay una app para abrirlo, ofrece compartirlo (por ejemplo a Drive o al correo). */
+    private void abrirArchivo(@NonNull Uri uri) {
+        if (binding == null || DescargaArchivos.abrir(requireContext(), uri, DescargaArchivos.MIME_CSV)) {
+            return;
+        }
+        Snackbar.make(binding.getRoot(), R.string.reportes_descarga_sin_app_abrir, Snackbar.LENGTH_LONG)
+                .setAction(R.string.reportes_descarga_compartir, v -> compartirArchivo(uri))
+                .show();
+    }
+
+    private void compartirArchivo(@NonNull Uri uri) {
+        if (binding != null && !DescargaArchivos.compartir(requireContext(), uri, DescargaArchivos.MIME_CSV,
+                getString(R.string.reportes_descarga_titulo_compartir))) {
+            mostrarMensaje(getString(R.string.reportes_descarga_sin_app_compartir));
+        }
+    }
+
+    private void cerrarDialogoDescarga() {
+        if (dialogoDescarga != null) {
+            dialogoDescarga.dismiss();
+            dialogoDescarga = null;
+        }
     }
 
     private void mostrarMensaje(@NonNull String mensaje) {
@@ -392,6 +425,7 @@ public class ReportesFragment extends Fragment {
     public void onDestroyView() {
         super.onDestroyView();
         // Liberar todo lo que apunta a la vista que se destruye
+        cerrarDialogoDescarga();
         if (estado != null) {
             estado.liberar();
             estado = null;

@@ -1,6 +1,7 @@
 package com.biocompost.app.ui.common;
 
 import android.content.ActivityNotFoundException;
+import android.content.ClipData;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Context;
@@ -153,6 +154,27 @@ public final class DescargaArchivos {
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         try {
             context.startActivity(intent);
+            return true;
+        } catch (ActivityNotFoundException e) {
+            return false;
+        }
+    }
+
+    /**
+     * Abre el menú "Compartir" de Android con el archivo (WhatsApp, Gmail, Drive...).
+     * Devuelve false si no hay ninguna aplicación para compartir.
+     */
+    public static boolean compartir(@NonNull Context context, @NonNull Uri uri, @NonNull String mime,
+                                    @NonNull String titulo) {
+        Intent envio = new Intent(Intent.ACTION_SEND)
+                .setType(mime)
+                .putExtra(Intent.EXTRA_STREAM, uri)
+                .putExtra(Intent.EXTRA_SUBJECT, titulo)
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        // ClipData: así el permiso de lectura también llega a la app que se elija en el menú
+        envio.setClipData(ClipData.newRawUri(titulo, uri));
+        try {
+            context.startActivity(Intent.createChooser(envio, titulo));
             return true;
         } catch (ActivityNotFoundException e) {
             return false;

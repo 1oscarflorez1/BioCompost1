@@ -268,7 +268,7 @@ Todas siguen la estructura de `DashboardFragment` y `DashboardViewModel` (están
 **Descargar reportes (CSV)**: cada reporte tiene un botón "Descargar" que guarda lo que está en pantalla con el
 mismo formato del CSV de la web (`;`, comillas, BOM UTF-8). `ReporteCsv` (Java puro, con pruebas) arma el texto y
 `ui/common/DescargaArchivos` lo guarda sin pedir permisos: en Android 10+ directo en **Descargas** (MediaStore) y en
-Android 7-9 con el selector "Guardar como"; el Snackbar ofrece "Abrir".
+Android 7-9 con el selector "Guardar como"; al terminar, un diálogo ofrece "Abrir" (Excel, Hojas de cálculo) o "Compartir" (WhatsApp, correo, Drive); si no hay app para abrir CSV, ofrece compartir.
 
 Las pruebas unitarias locales (JUnit 4) van en `app/src/test/java/com/biocompost/app/…`: los validadores de los
 tres formularios, el rango de fechas y los CSV de reportes, `ApiErrorParser` y `Formatos`. Se ejecutan con clic derecho →
