@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>BioCompost Móvil — Sustentación final</title>
+<style>
+  @font-face { font-family: "Space Grotesk"; font-weight: 500; src: url(fuentes/space-grotesk-latin-500-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Space Grotesk"; font-weight: 600; src: url(fuentes/space-grotesk-latin-600-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Space Grotesk"; font-weight: 700; src: url(fuentes/space-grotesk-latin-700-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Inter"; font-weight: 400; src: url(fuentes/inter-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Inter"; font-weight: 500; src: url(fuentes/inter-latin-500-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Inter"; font-weight: 600; src: url(fuentes/inter-latin-600-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Inter"; font-weight: 700; src: url(fuentes/inter-latin-700-normal.woff2) format("woff2"); }
+
+  :root {
+    --oscuro: #14261d;
+    --oscuro-tarjeta: #1e3a2b;
+    --crema: #f4f3ec;
+    --texto: #13281d;
+    --gris: #4f5a53;
+    --verde: #2e7d4f;
+    --verde-claro: #8fd19e;
+    --caja-verde: #e3ede1;
+    --caja-naranja: #f3e3d0;
+    --borde: #d6d5cc;
+    --cabecera: #e4e3dc;
+  }
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #888; }
+  body { font-family: "Inter", sans-serif; color: var(--texto); }
+
+  .slide {
+    width: 1280px; height: 720px; position: relative; overflow: hidden;
+    background: var(--crema); padding: 86px 86px 0 86px;
+    page-break-after: always; break-after: page; margin: 0 auto 24px;
+  }
+  @media print { .slide { margin: 0; } html, body { background: none; } }
+  .slide.oscura { background: var(--oscuro); color: #f4f3ec; }
+
+  .etiqueta { font-family: "Space Grotesk"; font-weight: 600; font-size: 16px; letter-spacing: 2.2px;
+              text-transform: uppercase; color: var(--verde); }
+  .oscura .etiqueta { color: var(--verde-claro); }
+  h1 { font-family: "Space Grotesk"; font-weight: 700; font-size: 48px; line-height: 1.12; margin-top: 14px;
+       letter-spacing: -0.5px; max-width: 1080px; }
+  .pie { position: absolute; left: 86px; bottom: 40px; font-size: 16px; color: var(--gris); }
+  .oscura .pie { color: #c9d6cd; }
+
+  /* Tarjetas */
+  .fila { display: flex; gap: 22px; }
+  .tarjeta { background: #fff; border: 1px solid var(--borde); border-radius: 14px; padding: 26px 26px; flex: 1; }
+  .tarjeta h3 { font-family: "Space Grotesk"; font-weight: 600; font-size: 21px; line-height: 1.25; margin-bottom: 10px; }
+  .tarjeta p { font-size: 18px; line-height: 1.45; color: var(--gris); }
+  .num { font-family: "Space Grotesk"; font-weight: 700; font-size: 28px; color: var(--verde); margin-bottom: 14px; }
+
+  /* Tablas */
+  table { width: 100%; border-collapse: collapse; font-size: 18px; }
+  th { background: var(--cabecera); color: var(--verde); font-weight: 600; text-align: left; padding: 14px 18px;
+       border: 1px solid var(--borde); }
+  td { padding: 12px 18px; border: 1px solid var(--borde); color: #3c4740; line-height: 1.35; vertical-align: top; }
+
+  .nota { border-left: 6px solid var(--verde); padding: 4px 0 4px 22px; font-size: 21px; line-height: 1.45; }
+  .compacta td { padding: 9px 16px; }
+  .compacta th { padding: 11px 16px; }
+  .mono { font-family: "Inter"; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- 1. Portada -->
+<section class="slide oscura">
+  <div class="etiqueta">Proyecto integrador · Desarrollo web y sistemas móviles</div>
+  <h1 style="font-size:80px; margin-top:18px;">BioCompost Móvil</h1>
+  <p style="font-size:29px; color:#cfdcd2; margin-top:18px;">El residuo orgánico, registrado desde el celular de quien lo pesa</p>
+  <div class="fila" style="position:absolute; left:86px; right:86px; top:528px; gap:32px;">
+    <div style="flex:1; border-top:2px solid #6f9e7e; padding-top:20px;">
+      <div style="font-family:'Space Grotesk'; font-weight:700; font-size:29px;">Robin Guzman</div>
+      <div style="font-size:16px; color:#c9d6cd; margin-top:8px;">Base de datos, Firebase y seguridad</div>
+    </div>
+    <div style="flex:1; border-top:2px solid #6f9e7e; padding-top:20px;">
+      <div style="font-family:'Space Grotesk'; font-weight:700; font-size:29px;">Oscar Florez</div>
+      <div style="font-size:16px; color:#c9d6cd; margin-top:8px;">Arquitectura, API e integración</div>
+    </div>
+    <div style="flex:1; border-top:2px solid #6f9e7e; padding-top:20px;">
+      <div style="font-family:'Space Grotesk'; font-weight:700; font-size:29px;">Sergio Rosas</div>
+      <div style="font-size:16px; color:#c9d6cd; margin-top:8px;">Indicadores, interfaz y pruebas</div>
+    </div>
+  </div>
+  <div class="pie">Universidad Cooperativa de Colombia · Cali · 2026-2 · Docente: J. Cano</div>
+</section>
+
+<!-- 2. Arquitectura -->
+<section class="slide">
+  <div class="etiqueta">Arquitectura y requisitos</div>
+  <h1>La app nunca toca Oracle: todo pasa por la API</h1>
+  <div style="display:flex; align-items:stretch; margin-top:34px; height:290px;">
+    <div class="tarjeta" style="flex:0 0 400px; border:1.5px solid var(--verde); padding:20px 22px;">
+      <h3 style="margin-bottom:12px;">App Android · MVVM</h3>
+      <div style="display:flex; flex-direction:column; gap:8px; font-size:16px; color:#3c4740;">
+        <div style="background:var(--crema); border-radius:8px; padding:9px 12px;"><b>Fragment + XML</b> · lo que ve el usuario</div>
+        <div style="background:var(--crema); border-radius:8px; padding:9px 12px;"><b>ViewModel + LiveData</b> · estado de la pantalla</div>
+        <div style="background:var(--crema); border-radius:8px; padding:9px 12px;"><b>Repository</b> · un repositorio por módulo</div>
+        <div style="background:var(--crema); border-radius:8px; padding:9px 12px;"><b>Retrofit + OkHttp</b> · HTTPS y JSON con el token</div>
+      </div>
+    </div>
+    <div style="flex:0 0 92px; display:flex; flex-direction:column; align-items:center; justify-content:center; color:var(--verde);">
+      <svg width="56" height="24" viewBox="0 0 56 24"><path d="M2 12h48M40 3l11 9-11 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div style="font-size:15px; font-weight:600; margin-top:6px;">HTTPS</div>
+    </div>
+    <div class="tarjeta" style="flex:1;">
+      <h3>API FastAPI</h3>
+      <p>La misma de la web: 42 endpoints + 1 nuevo, <b style="color:var(--texto)">/api/auth/firebase</b>.</p>
+    </div>
+    <div style="flex:0 0 92px; display:flex; flex-direction:column; align-items:center; justify-content:center; color:var(--verde);">
+      <svg width="56" height="24" viewBox="0 0 56 24"><path d="M2 12h48M40 3l11 9-11 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div style="font-size:15px; font-weight:600; margin-top:6px;">SQL</div>
+    </div>
+    <div class="tarjeta" style="flex:1;">
+      <h3>Oracle</h3>
+      <p>7 tablas. Una sola fuente de verdad para la web y el móvil.</p>
+    </div>
+  </div>
+  <div class="fila" style="margin-top:22px; gap:14px;">
+    <div style="flex:1; background:var(--caja-verde); border-radius:10px; padding:14px 16px;"><div style="font-weight:700; font-size:19px;">Java 17 + XML</div><div style="font-size:15px; color:var(--gris); margin-top:4px;">Nativo, desde Android 7</div></div>
+    <div style="flex:1; background:var(--caja-verde); border-radius:10px; padding:14px 16px;"><div style="font-weight:700; font-size:19px;">Firebase Auth</div><div style="font-size:15px; color:var(--gris); margin-top:4px;">Solo para iniciar sesión</div></div>
+    <div style="flex:1; background:var(--caja-verde); border-radius:10px; padding:14px 16px;"><div style="font-weight:700; font-size:19px;">Retrofit + Gson</div><div style="font-size:15px; color:var(--gris); margin-top:4px;">8 servicios, 26 DTO</div></div>
+    <div style="flex:1; background:var(--caja-verde); border-radius:10px; padding:14px 16px;"><div style="font-weight:700; font-size:19px;">Material 3</div><div style="font-size:15px; color:var(--gris); margin-top:4px;">Tarjetas, barra inferior, estados</div></div>
+  </div>
+  <div class="pie">Presenta: Oscar Florez</div>
+</section>
+
+<!-- 3. Funcionalidades (nueva) -->
+<section class="slide">
+  <div class="etiqueta">La app en campo</div>
+  <h1>Cinco pestañas: del pesaje al lote de abono</h1>
+  <div class="fila" style="margin-top:34px; gap:16px;">
+    <div class="tarjeta" style="padding:22px 20px;"><div class="num" style="font-size:22px; margin-bottom:8px;">Inicio</div><p style="font-size:16px;">Indicadores, alertas de pilas y últimas recolecciones.</p></div>
+    <div class="tarjeta" style="padding:22px 20px;"><div class="num" style="font-size:22px; margin-bottom:8px;">Recolecciones</div><p style="font-size:16px;">Registrar, editar y buscar el pesaje. Filtro «Todas / Mías» y por clasificación.</p></div>
+    <div class="tarjeta" style="padding:22px 20px;"><div class="num" style="font-size:22px; margin-bottom:8px;">Pilas</div><p style="font-size:16px;">Filtro por fase, detalle con historial y registro de temperatura, humedad y pH.</p></div>
+    <div class="tarjeta" style="padding:22px 20px;"><div class="num" style="font-size:22px; margin-bottom:8px;">Lotes</div><p style="font-size:16px;">Búsqueda por estado y trazabilidad del lote hasta sus proveedores.</p></div>
+    <div class="tarjeta" style="padding:22px 20px;"><div class="num" style="font-size:22px; margin-bottom:8px;">Reportes</div><p style="font-size:16px;">Consolidado mensual y aporte por proveedor, con descarga en CSV.</p></div>
+  </div>
+  <table style="margin-top:28px; font-size:17px;">
+    <tr><th style="width:34%">Acción en el celular</th><th>Administrador de planta</th><th>Recolector</th></tr>
+    <tr><td>Registrar y editar recolecciones</td><td>Todas</td><td>Solo las propias</td></tr>
+    <tr><td>Eliminar recolecciones · registrar mediciones · crear lotes</td><td>Sí</td><td>No: la opción no aparece y la API responde 403</td></tr>
+  </table>
+  <div class="pie">Presentan: Oscar (Recolecciones y Reportes) · Sergio (Pilas) · Robin (Lotes)</div>
+</section>
+
+<!-- 4. Consumo de la API -->
+<section class="slide">
+  <div class="etiqueta">Consumo de la API</div>
+  <h1>Cada respuesta de la API tiene un mensaje claro en pantalla</h1>
+  <table style="margin-top:38px;">
+    <tr><th style="width:30%">Respuesta</th><th>Lo que ve el usuario</th></tr>
+    <tr><td>422 datos inválidos</td><td>El error en el campo exacto, por ejemplo «peso_kg: Debe ser mayor que 0»</td></tr>
+    <tr><td>401 sesión vencida</td><td>«Tu sesión expiró» y vuelve al inicio de sesión</td></tr>
+    <tr><td>403 sin permiso</td><td>«No tienes permiso para esta acción»</td></tr>
+    <tr><td>503 base de datos caída</td><td>«No fue posible conectar con la base de datos» con botón Reintentar</td></tr>
+    <tr><td>Sin internet</td><td>«Sin conexión a internet» con botón Reintentar</td></tr>
+    <tr><td>Servidor dormido (Render)</td><td>A los 5 segundos: «Despertando el servidor, puede tardar hasta un minuto…»</td></tr>
+  </table>
+  <div class="pie">Presenta: Oscar Florez</div>
+</section>
+
+<!-- 5. Firebase -->
+<section class="slide">
+  <div class="etiqueta">Firebase + backend</div>
+  <h1>Firebase dice quién eres; BioCompost decide qué puedes hacer</h1>
+  <div class="fila" style="margin-top:38px;">
+    <div class="tarjeta"><div class="num">1</div><h3>Correo y contraseña</h3><p>La app inicia sesión en Firebase Authentication.</p></div>
+    <div class="tarjeta"><div class="num">2</div><h3>ID token</h3><p>Firebase entrega un token firmado que prueba la identidad.</p></div>
+    <div class="tarjeta"><div class="num">3</div><h3>POST /api/auth/firebase</h3><p>La API lo verifica con firebase-admin y busca el correo en USUARIOS.</p></div>
+    <div class="tarjeta"><div class="num">4</div><h3>JWT de BioCompost</h3><p>La API responde con el mismo token de 8 horas de la web, con el rol.</p></div>
+  </div>
+  <div class="nota" style="margin-top:40px;">Resultado: los 42 endpoints, los roles y las respuestas 401/403 no cambiaron. Solo se agregó un endpoint.</div>
+  <div class="pie">Presenta: Robin Guzman</div>
+</section>
+
+<!-- 6. Seguridad -->
+<section class="slide">
+  <div class="etiqueta">Seguridad</div>
+  <h1>Cinco controles entre el celular y los datos</h1>
+  <table style="margin-top:38px;">
+    <tr><th style="width:38%">Control</th><th>Qué evita</th></tr>
+    <tr><td>Registro desde la app desactivado</td><td>Que alguien cree en Firebase una cuenta con el correo de un administrador</td></tr>
+    <tr><td>Solo correos verificados</td><td>Cuentas sin verificar: las cuentas las crea un script del equipo, ya verificadas</td></tr>
+    <tr><td>El correo debe existir y estar activo en USUARIOS</td><td>Que un usuario desactivado en la web siga entrando por el móvil</td></tr>
+    <tr><td>Llave de Firebase fuera de GitHub</td><td>Exponer la cuenta de servicio: vive en el .env y en Render</td></tr>
+    <tr><td>Sesión privada; si vence, se cierra</td><td>El JWT no se copia en respaldos; un 401 cierra la sesión y vuelve al login</td></tr>
+  </table>
+  <div class="pie">Presenta: Robin Guzman</div>
+</section>
+
+<!-- 7. Interfaz -->
+<section class="slide">
+  <div class="etiqueta">Interfaz · Material Design 3</div>
+  <h1>Una pantalla nunca queda en blanco: siempre dice qué pasa</h1>
+  <div class="fila" style="margin-top:38px;">
+    <div class="tarjeta"><h3 style="color:var(--verde); font-size:26px;">Cargando</h3><p>Indicador circular; a los 5 s explica que el servidor está despertando.</p></div>
+    <div class="tarjeta"><h3 style="color:var(--verde); font-size:26px;">Vacío</h3><p>Ícono y texto que dicen qué falta, en vez de una lista en blanco.</p></div>
+    <div class="tarjeta"><h3 style="color:var(--verde); font-size:26px;">Error</h3><p>El mensaje de la API y un botón Reintentar cuando tiene sentido.</p></div>
+    <div class="tarjeta"><h3 style="color:var(--verde); font-size:26px;">Contenido</h3><p>Los datos, con deslizar hacia abajo para actualizar.</p></div>
+  </div>
+  <div class="nota" style="margin-top:44px;">Inicio: 4 indicadores calculados por Oracle (toneladas desviadas, kg de abono, rendimiento y recolecciones del mes) y alertas de pilas con más de 70 °C o humedad fuera de 40–65 %.</div>
+  <div class="pie">Presenta: Sergio Rosas</div>
+</section>
+
+<!-- 8. Pruebas y estado -->
+<section class="slide">
+  <div class="etiqueta">Pruebas y estado</div>
+  <h1>Probado en cada cambio, no solo el día de la entrega</h1>
+  <div class="fila" style="margin-top:34px; gap:30px;">
+    <div style="flex:1; border-top:3px solid var(--verde); padding-top:14px;">
+      <div style="font-family:'Space Grotesk'; font-weight:700; font-size:72px; line-height:1;">172</div>
+      <div style="font-size:18px; color:var(--gris); margin-top:10px; line-height:1.4;">pruebas JUnit: validadores de los formularios, errores de la API, CSV y formatos</div>
+    </div>
+    <div style="flex:1; border-top:3px solid var(--verde); padding-top:14px;">
+      <div style="font-family:'Space Grotesk'; font-weight:700; font-size:72px; line-height:1;">0</div>
+      <div style="font-size:18px; color:var(--gris); margin-top:10px; line-height:1.4;">errores en el análisis estático de Android (lint)</div>
+    </div>
+    <div style="flex:1; border-top:3px solid var(--verde); padding-top:14px;">
+      <div style="font-family:'Space Grotesk'; font-weight:700; font-size:72px; line-height:1;">28</div>
+      <div style="font-size:18px; color:var(--gris); margin-top:10px; line-height:1.4;">pruebas pytest de la API; 4 nuevas para el login con Firebase</div>
+    </div>
+  </div>
+  <div class="fila" style="margin-top:44px; gap:18px;">
+    <div style="flex:1.25; background:#dcecd9; border-radius:12px; padding:18px 20px;">
+      <div style="font-family:'Space Grotesk'; font-weight:700; font-size:15px; letter-spacing:1.6px;">LISTO EN EL MÓVIL</div>
+      <div style="font-size:18px; margin-top:8px; line-height:1.4;">Login con Firebase, roles, Inicio, Recolecciones, Pilas y monitoreo, Lotes con trazabilidad, Reportes con CSV y Perfil</div>
+    </div>
+    <div style="flex:1; background:var(--caja-naranja); border-radius:12px; padding:18px 20px;">
+      <div style="font-family:'Space Grotesk'; font-weight:700; font-size:15px; letter-spacing:1.6px;">SOLO EN LA WEB, POR DISEÑO</div>
+      <div style="font-size:18px; margin-top:8px; line-height:1.4;">Gestión de usuarios y de proveedores: es trabajo de oficina del administrador</div>
+    </div>
+  </div>
+  <div class="pie">Presenta: Sergio Rosas</div>
+</section>
+
+<!-- 9. Demostración -->
+<section class="slide">
+  <div class="etiqueta">Demostración en vivo · 6 minutos</div>
+  <h1>Del celular a Oracle y de vuelta</h1>
+  <table class="compacta" style="margin-top:24px; font-size:16px;">
+    <tr><th style="width:5%">#</th><th style="width:52%">En pantalla</th><th style="width:27%">Qué demuestra</th><th>Presenta</th></tr>
+    <tr><td>1</td><td>Login del recolector con Firebase → Inicio</td><td>Firebase + JWT y rol</td><td>Robin</td></tr>
+    <tr><td>2</td><td>Indicadores y alertas; deslizar para actualizar</td><td>Datos reales de Oracle</td><td>Sergio</td></tr>
+    <tr><td>3</td><td>Nueva recolección: peso 0 → error; guardar → aparece en la web</td><td>Validación y una sola API</td><td>Oscar</td></tr>
+    <tr><td>4</td><td>Recolector sin «Eliminar»; Postman con su token → 403</td><td>Seguridad en el backend</td><td>Robin</td></tr>
+    <tr><td>5</td><td>Entra el administrador: pila → medición de 75 °C → alerta</td><td>Monitoreo y roles</td><td>Sergio</td></tr>
+    <tr><td>6</td><td>Lote → trazabilidad hasta los proveedores</td><td>Trazabilidad completa</td><td>Robin</td></tr>
+    <tr><td>7</td><td>Reportes → Descargar CSV → Abrir</td><td>Reportes consolidados</td><td>Oscar</td></tr>
+    <tr><td>8</td><td>Modo avión → «Sin conexión» → Reintentar · Cerrar sesión</td><td>Manejo de errores y sesión</td><td>Sergio</td></tr>
+  </table>
+  <div class="pie">Presenta: todo el equipo · Respaldo: video grabado y emulador con backend local</div>
+</section>
+
+<!-- 10. Conclusiones -->
+<section class="slide oscura">
+  <div class="etiqueta">Conclusiones</div>
+  <h1>Lo que nos llevamos</h1>
+  <div class="fila" style="margin-top:38px;">
+    <div class="tarjeta" style="background:var(--oscuro-tarjeta); border-color:#2f5440;"><h3 style="color:#f4f3ec;">Contrato primero</h3><p style="color:#c9d6cd;">Definir los DTO desde la API nos dejó trabajar los tres en paralelo.</p></div>
+    <div class="tarjeta" style="background:var(--oscuro-tarjeta); border-color:#2f5440;"><h3 style="color:#f4f3ec;">Reutilizar, no duplicar</h3><p style="color:#c9d6cd;">Un endpoint nuevo bastó para que el móvil usara todo el backend.</p></div>
+    <div class="tarjeta" style="background:var(--oscuro-tarjeta); border-color:#2f5440;"><h3 style="color:#f4f3ec;">Seguridad desde el diseño</h3><p style="color:#c9d6cd;">Firebase identifica; la base de datos decide los permisos.</p></div>
+  </div>
+  <p style="position:absolute; left:86px; top:570px; font-size:32px; color:#cfdcd2;">Gracias. ¿Preguntas?</p>
+  <div class="pie">BioCompost · Robin Guzman · Oscar Florez · Sergio Rosas</div>
+</section>
+
+</body>
+</html>
