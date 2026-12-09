@@ -1,17 +1,24 @@
 package com.biocompost.app.ui.reportes;
 
 import android.app.Application;
+import android.net.Uri;
+import android.os.Build;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.annotation.RequiresApi;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MediatorLiveData;
 import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.SavedStateHandle;
 import androidx.lifecycle.Transformations;
 
 import com.biocompost.app.data.remote.dto.ReporteMensualDto;
 import com.biocompost.app.data.remote.dto.ReporteProveedorDto;
 import com.biocompost.app.data.repository.ReporteRepository;
+import com.biocompost.app.ui.common.DescargaArchivos;
+import com.biocompost.app.util.Event;
 import com.biocompost.app.util.Formatos;
 import com.biocompost.app.util.Resource;
 
@@ -30,8 +37,17 @@ import java.util.Locale;
  *
  * El año y el rango elegidos son los disparadores de switchMap: cambiarlos hace la petición nueva
  * y, como viven en el ViewModel, sobreviven al girar la pantalla.
+ *
+ * También arma los CSV de "Descargar" (ReporteCsv) con los datos que están en pantalla y guarda el
+ * archivo con DescargaArchivos; el resultado llega como Event para mostrar el Snackbar una sola vez.
+ * El CSV que espera a "Guardar como" (Android 7-9) se guarda en el SavedStateHandle: así no se
+ * pierde aunque Android cierre la app mientras el usuario elige dónde guardarlo.
  */
 public class ReportesViewModel extends AndroidViewModel {
+
+    /** Claves del CSV pendiente de "Guardar como" en el SavedStateHandle. */
+    private static final String CLAVE_PENDIENTE_NOMBRE = "reportes_csv_pendiente_nombre";
+    private static final String CLAVE_PENDIENTE_CONTENIDO = "reportes_csv_pendiente_contenido";
 
     private final ReporteRepository repo;
 
@@ -53,8 +69,25 @@ public class ReportesViewModel extends AndroidViewModel {
     private final LiveData<Resource<ReporteMensualDto>> mensual;
     private final LiveData<Resource<List<ReporteProveedorDto>>> proveedores;
 
-    public ReportesViewModel(@NonNull Application application) {
+    // ----- Descarga de los reportes en CSV -----
+
+    /** Resultado de cada descarga. Event: el Snackbar se muestra una sola vez, aunque se gire la pantalla. */
+    private final MutableLiveData<Event<ResultadoDescarga>> resultadoDescarga = new MutableLiveData<>();
+
+    /**
+     * Android 7-9: aquí espera el CSV mientras el usuario elige dónde guardarlo en "Guardar como"
+     * (nombre y contenido, unos pocos KB). Se guarda en el SavedStateHandle y no en un campo normal
+     * para que sobreviva al girar la pantalla y también si Android cierra la app con el selector abierto.
+     */
+    private final SavedStateHandle estadoGuardado;
+
+    /** true mientras se escribe un archivo: evita guardar dos veces con un doble toque. */
+    private boolean descargando;
+
+    /** El fragment lo crea con su fábrica por defecto, que entrega el SavedStateHandle de la pantalla. */
+    public ReportesViewModel(@NonNull Application application, @NonNull SavedStateHandle estadoGuardado) {
         super(application);
+        this.estadoGuardado = estadoGuardado;
         repo = new ReporteRepository(application);
 
         // 1. Primero se conecta cada disparador con su petición (como en el dashboard)...
@@ -97,6 +130,110 @@ public class ReportesViewModel extends AndroidViewModel {
 
     public LiveData<Resource<List<ReporteProveedorDto>>> getProveedores() {
         return proveedores;
+    }
+
+    public LiveData<Event<ResultadoDescarga>> getResultadoDescarga() {
+        return resultadoDescarga;
+    }
+
+    // ------------------------------------------------------------------
+    // Descarga en CSV (los mismos archivos que descarga la página web)
+    // ------------------------------------------------------------------
+
+    /** true si el consolidado en pantalla cargó bien y tiene al menos un mes (habilita "Descargar"). */
+    public boolean hayMensualParaDescargar() {
+        Resource<ReporteMensualDto> recurso = mensual.getValue();
+        return recurso != null && recurso.status == Resource.Status.SUCCESS && recurso.data != null
+                && recurso.data.meses != null && !recurso.data.meses.isEmpty();
+    }
+
+    /** true si el aporte por proveedor en pantalla cargó bien y tiene filas (habilita "Descargar"). */
+    public boolean hayProveedoresParaDescargar() {
+        Resource<List<ReporteProveedorDto>> recurso = proveedores.getValue();
+        return recurso != null && recurso.status == Resource.Status.SUCCESS && recurso.data != null
+                && !recurso.data.isEmpty() && rango.getValue() != null;
+    }
+
+    /** CSV del consolidado que está en pantalla (el año de la respuesta), o null si no hay datos. */
+    @Nullable
+    public ReporteCsv.Archivo archivoMensual() {
+        if (!hayMensualParaDescargar()) {
+            return null;
+        }
+        ReporteMensualDto datos = mensual.getValue().data;
+        Integer anio = datos.anio != null ? datos.anio : anioElegido.getValue();
+        return new ReporteCsv.Archivo(ReporteCsv.nombreMensual(anio), ReporteCsv.mensual(datos));
+    }
+
+    /**
+     * CSV del aporte por proveedor que está en pantalla (solo los proveedores con recolecciones en
+     * el rango elegido, igual que la lista), o null si no hay datos.
+     */
+    @Nullable
+    public ReporteCsv.Archivo archivoProveedores() {
+        if (!hayProveedoresParaDescargar()) {
+            return null;
+        }
+        RangoFechas actual = rango.getValue();
+        return new ReporteCsv.Archivo(ReporteCsv.nombreProveedores(actual.desde, actual.hasta),
+                ReporteCsv.proveedores(proveedores.getValue().data));
+    }
+
+    /** Android 10+: guarda el archivo directo en la carpeta Descargas. */
+    @RequiresApi(api = Build.VERSION_CODES.Q)
+    public void guardarEnDescargas(@NonNull ReporteCsv.Archivo archivo) {
+        if (descargando) {
+            return;
+        }
+        descargando = true;
+        DescargaArchivos.guardarEnDescargas(getApplication(), archivo.nombre, DescargaArchivos.MIME_CSV,
+                archivo.contenido, uri -> alTerminarDescarga(uri, true));
+    }
+
+    /**
+     * true mientras se escribe un archivo o hay un "Guardar como" abierto esperando respuesta.
+     * El fragment no abre otro selector en ese caso: con un doble toque se abrirían dos, y el
+     * segundo dejaría un archivo vacío en la carpeta elegida.
+     */
+    public boolean ocupado() {
+        return descargando || estadoGuardado.contains(CLAVE_PENDIENTE_NOMBRE);
+    }
+
+    /** Android 7-9: guarda el CSV mientras el usuario elige dónde guardarlo. */
+    public void esperarUbicacion(@NonNull ReporteCsv.Archivo archivo) {
+        estadoGuardado.set(CLAVE_PENDIENTE_NOMBRE, archivo.nombre);
+        estadoGuardado.set(CLAVE_PENDIENTE_CONTENIDO, archivo.contenido);
+    }
+
+    /**
+     * Android 7-9: respuesta de "Guardar como". Con null el usuario canceló y no se muestra nada.
+     *
+     * Cuando llega un uri, el sistema YA creó el archivo (vacío) en la carpeta elegida. Si no hay
+     * CSV pendiente o ya se está escribiendo otro, se borra ese archivo vacío antes de avisar que
+     * falló, para no dejar un reporte_*.csv en blanco junto al bueno.
+     */
+    public void guardarEnUbicacion(@Nullable Uri uri) {
+        String contenido = estadoGuardado.get(CLAVE_PENDIENTE_CONTENIDO);
+        estadoGuardado.remove(CLAVE_PENDIENTE_NOMBRE);
+        estadoGuardado.remove(CLAVE_PENDIENTE_CONTENIDO);
+        if (uri == null) {
+            return;
+        }
+        if (contenido == null || descargando) {
+            // No se usa alTerminarDescarga(): si hay otra escritura en curso, "descargando" debe seguir en true
+            DescargaArchivos.descartar(getApplication(), uri,
+                    nada -> resultadoDescarga.setValue(new Event<>(new ResultadoDescarga(null, false))));
+            return;
+        }
+        descargando = true;
+        DescargaArchivos.escribirEnUri(getApplication(), uri, contenido,
+                guardado -> alTerminarDescarga(guardado, false));
+    }
+
+    /** Llega en el hilo principal cuando termina de escribirse el archivo (uri = null si falló). */
+    private void alTerminarDescarga(@Nullable Uri uri, boolean enDescargas) {
+        descargando = false;
+        resultadoDescarga.setValue(new Event<>(new ResultadoDescarga(uri, enDescargas)));
     }
 
     /**
@@ -199,6 +336,19 @@ public class ReportesViewModel extends AndroidViewModel {
     /** Año actual según la fecha del celular. */
     private static int anioActual() {
         return Calendar.getInstance().get(Calendar.YEAR);
+    }
+
+    /** Resultado de una descarga: el archivo guardado (null si falló) y si quedó en Descargas. */
+    public static final class ResultadoDescarga {
+        @Nullable
+        public final Uri uri;
+        /** true: se guardó directo en Descargas (Android 10+); false: donde lo eligió el usuario. */
+        public final boolean enDescargas;
+
+        public ResultadoDescarga(@Nullable Uri uri, boolean enDescargas) {
+            this.uri = uri;
+            this.enDescargas = enDescargas;
+        }
     }
 
     /**

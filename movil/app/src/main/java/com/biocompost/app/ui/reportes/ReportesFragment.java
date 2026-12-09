@@ -1,10 +1,14 @@
 package com.biocompost.app.ui.reportes;
 
+import android.content.ActivityNotFoundException;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.util.Pair;
@@ -18,8 +22,10 @@ import com.biocompost.app.data.remote.dto.ReporteMesDto;
 import com.biocompost.app.data.remote.dto.ReporteProveedorDto;
 import com.biocompost.app.data.remote.dto.TotalesReporteDto;
 import com.biocompost.app.databinding.FragmentReportesBinding;
+import com.biocompost.app.ui.common.DescargaArchivos;
 import com.biocompost.app.ui.common.FormUtil;
 import com.biocompost.app.ui.common.StateViewHelper;
+import com.biocompost.app.util.Event;
 import com.biocompost.app.util.Formatos;
 import com.biocompost.app.util.Resource;
 import com.google.android.material.color.MaterialColors;
@@ -27,6 +33,7 @@ import com.google.android.material.datepicker.CalendarConstraints;
 import com.google.android.material.datepicker.DateValidatorPointBackward;
 import com.google.android.material.datepicker.MaterialDatePicker;
 import com.google.android.material.divider.MaterialDividerItemDecoration;
+import com.google.android.material.snackbar.Snackbar;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -41,6 +48,8 @@ import java.util.List;
  *   - El año (desplegable) y el rango de fechas (calendario de rango) se guardan en el ViewModel,
  *     así sobreviven al girar la pantalla.
  *   - Deslizar hacia abajo vuelve a pedir los tres reportes.
+ *   - Cada reporte tiene un botón "Descargar" que guarda en CSV lo que está en pantalla (el año o el
+ *     rango elegido). Android 10+ lo guarda directo en Descargas; Android 7-9 abre "Guardar como".
  */
 public class ReportesFragment extends Fragment {
 
@@ -58,6 +67,15 @@ public class ReportesFragment extends Fragment {
 
     /** Años del desplegable, en el mismo orden en que se muestran (la posición tocada indica el año). */
     private final List<Integer> opcionesAnio = new ArrayList<>();
+
+    /**
+     * Android 7-9: selector "Guardar como" del sistema para el CSV. Se registra como campo (antes de
+     * crear la vista) para que la respuesta llegue aunque se gire la pantalla con el selector abierto;
+     * el CSV que espera la respuesta lo guarda el ViewModel.
+     */
+    private final ActivityResultLauncher<String> selectorGuardarComo = registerForActivityResult(
+            new ActivityResultContracts.CreateDocument(DescargaArchivos.MIME_CSV),
+            uri -> new ViewModelProvider(this).get(ReportesViewModel.class).guardarEnUbicacion(uri));
 
     @Nullable
     @Override
@@ -97,6 +115,10 @@ public class ReportesFragment extends Fragment {
         binding.chipRango.setOnClickListener(v -> abrirSelectorRango());
         reconectarSelectorRango();
 
+        // Descargar cada reporte en CSV (se habilitan cuando su reporte tiene datos)
+        binding.btnDescargarMensual.setOnClickListener(v -> descargar(viewModel.archivoMensual()));
+        binding.btnDescargarProveedores.setOnClickListener(v -> descargar(viewModel.archivoProveedores()));
+
         // Deslizar hacia abajo para actualizar: vuelve a pedir años, consolidado y proveedores
         binding.swipeRefresh.setColorSchemeColors(
                 MaterialColors.getColor(binding.swipeRefresh, androidx.appcompat.R.attr.colorPrimary));
@@ -109,6 +131,7 @@ public class ReportesFragment extends Fragment {
         viewModel.getRango().observe(getViewLifecycleOwner(), this::mostrarRango);
         viewModel.getMensual().observe(getViewLifecycleOwner(), this::mostrarMensual);
         viewModel.getProveedores().observe(getViewLifecycleOwner(), this::mostrarProveedores);
+        viewModel.getResultadoDescarga().observe(getViewLifecycleOwner(), this::mostrarResultadoDescarga);
     }
 
     // ------------------------------------------------------------------
@@ -235,6 +258,8 @@ public class ReportesFragment extends Fragment {
         if (recurso == null || binding == null) {
             return;
         }
+        // "Descargar" solo con datos cargados (mientras actualiza queda deshabilitado)
+        binding.btnDescargarMensual.setEnabled(viewModel.hayMensualParaDescargar());
         boolean cargando = recurso.status == Resource.Status.LOADING;
         if (!cargando) {
             binding.swipeRefresh.setRefreshing(false);
@@ -291,9 +316,67 @@ public class ReportesFragment extends Fragment {
         if (recurso == null || binding == null) {
             return;
         }
+        binding.btnDescargarProveedores.setEnabled(viewModel.hayProveedoresParaDescargar());
         if (estadoProveedores.renderizar(recurso,
                 R.string.reportes_proveedores_vacio_titulo, R.string.reportes_proveedores_vacio_mensaje)) {
             proveedorAdapter.actualizar(recurso.data);
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // Descargar en CSV
+    // ------------------------------------------------------------------
+
+    /**
+     * Guarda el CSV del reporte tocado. Android 10+: directo en Descargas (sin permisos).
+     * Android 7-9: el usuario elige dónde en "Guardar como" (tampoco pide permiso de almacenamiento).
+     */
+    private void descargar(@Nullable ReporteCsv.Archivo archivo) {
+        if (viewModel.ocupado()) {
+            return; // doble toque: ya se está guardando o ya hay un "Guardar como" abierto
+        }
+        if (archivo == null) {
+            mostrarMensaje(getString(R.string.reportes_descarga_sin_datos));
+            return;
+        }
+        if (DescargaArchivos.guardaDirectoEnDescargas()) {
+            viewModel.guardarEnDescargas(archivo);
+            return;
+        }
+        viewModel.esperarUbicacion(archivo);
+        try {
+            selectorGuardarComo.launch(archivo.nombre);
+        } catch (ActivityNotFoundException e) {
+            viewModel.guardarEnUbicacion(null); // descarta el CSV pendiente
+            mostrarMensaje(getString(R.string.reportes_descarga_sin_selector));
+        }
+    }
+
+    /** Snackbar con el resultado; si se guardó, ofrece "Abrir" el archivo. */
+    private void mostrarResultadoDescarga(Event<ReportesViewModel.ResultadoDescarga> evento) {
+        ReportesViewModel.ResultadoDescarga resultado = evento != null ? evento.obtenerSiNoSeUso() : null;
+        if (resultado == null || binding == null) {
+            return;
+        }
+        Uri uri = resultado.uri;
+        if (uri == null) {
+            mostrarMensaje(getString(R.string.reportes_descarga_error));
+            return;
+        }
+        Snackbar.make(binding.getRoot(), resultado.enDescargas
+                        ? R.string.reportes_descarga_guardada_descargas : R.string.reportes_descarga_guardada,
+                        Snackbar.LENGTH_LONG)
+                .setAction(R.string.reportes_descarga_abrir, v -> {
+                    if (!DescargaArchivos.abrir(v.getContext(), uri, DescargaArchivos.MIME_CSV) && binding != null) {
+                        mostrarMensaje(getString(R.string.reportes_descarga_sin_app_abrir));
+                    }
+                })
+                .show();
+    }
+
+    private void mostrarMensaje(@NonNull String mensaje) {
+        if (binding != null) {
+            Snackbar.make(binding.getRoot(), mensaje, Snackbar.LENGTH_LONG).show();
         }
     }
 

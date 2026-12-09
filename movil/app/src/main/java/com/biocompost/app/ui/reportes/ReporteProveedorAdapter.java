@@ -51,7 +51,7 @@ public class ReporteProveedorAdapter extends RecyclerView.Adapter<ReporteProveed
 
         b.txtProveedor.setText(proveedor.proveedor != null ? proveedor.proveedor : Formatos.SIN_DATO);
 
-        // "Cali · Plaza mercado": Formatos.etiqueta convierte el código PLAZA_MERCADO en texto legible
+        // "Cali · Plaza de mercado": Formatos.etiqueta convierte el código PLAZA_MERCADO en texto legible
         String municipio = proveedor.municipio != null ? proveedor.municipio : Formatos.SIN_DATO;
         b.txtUbicacion.setText(contexto.getString(R.string.reporte_proveedor_ubicacion,
                 municipio, Formatos.etiqueta(proveedor.tipoProveedor)));

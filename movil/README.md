@@ -210,7 +210,7 @@ todas las pantallas: acuérdelos con el equipo antes de hacerlos.
 | Perfil | `ui.perfil.PerfilFragment` | Lista | Base | (datos de la sesión guardada) |
 | Recolecciones | `ui.recolecciones.RecoleccionesFragment` | Lista · búsqueda por proveedor o municipio, filtros Todas/Mías y por clasificación; eliminar solo admin | Oscar | `GET` y `DELETE /api/recolecciones` |
 | Nueva / editar recolección | `ui.recolecciones.RecoleccionFormFragment` (arg. `idRecoleccion`, -1 = nueva) | Lista · `RecoleccionValidador` | Oscar | `GET /api/proveedores?activo=S`, `GET /api/pilas?solo_activas=true`, `POST`/`PUT /api/recolecciones` |
-| Reportes | `ui.reportes.ReportesFragment` | Lista · consolidado mensual y aporte por proveedor | Oscar | `GET /api/reportes/anios`, `/mensual`, `/proveedores` |
+| Reportes | `ui.reportes.ReportesFragment` | Lista · consolidado mensual y aporte por proveedor; botón **Descargar** en cada uno (CSV igual al de la web, `ReporteCsv`) | Oscar | `GET /api/reportes/anios`, `/mensual`, `/proveedores` |
 | Pilas | `ui.pilas.PilasFragment` | Lista · filtro por fase | Sergio | `GET /api/pilas?fase=` |
 | Detalle de pila | `ui.pilas.PilaDetalleFragment` (arg. `idPila`) | Lista · historial de mediciones | Sergio | `GET /api/pilas/{id}`, `GET /api/monitoreos?id_pila=` |
 | Registrar monitoreo | `ui.pilas.MonitoreoFormFragment` (arg. `idPila`) | Lista · solo admin · `MonitoreoValidador` | Sergio | `POST /api/monitoreos` |
@@ -265,8 +265,13 @@ Todas siguen la estructura de `DashboardFragment` y `DashboardViewModel` (están
 11. **Volver de un formulario**: al guardar, `ResultadoNavegacion.volverConMensaje(...)` regresa a la pantalla
     anterior, que muestra el Snackbar ("Recolección registrada") y se actualiza sola.
 
+**Descargar reportes (CSV)**: cada reporte tiene un botón "Descargar" que guarda lo que está en pantalla con el
+mismo formato del CSV de la web (`;`, comillas, BOM UTF-8). `ReporteCsv` (Java puro, con pruebas) arma el texto y
+`ui/common/DescargaArchivos` lo guarda sin pedir permisos: en Android 10+ directo en **Descargas** (MediaStore) y en
+Android 7-9 con el selector "Guardar como"; el Snackbar ofrece "Abrir".
+
 Las pruebas unitarias locales (JUnit 4) van en `app/src/test/java/com/biocompost/app/…`: los validadores de los
-tres formularios, el rango de fechas de reportes, `ApiErrorParser` y `Formatos`. Se ejecutan con clic derecho →
+tres formularios, el rango de fechas y los CSV de reportes, `ApiErrorParser` y `Formatos`. Se ejecutan con clic derecho →
 **Run** o con `gradlew testDebugUnitTest`.
 
 ## 9. Problemas frecuentes

@@ -6,6 +6,7 @@
           2. <include> "estado": cargando / vacío / error del CONSOLIDADO MENSUAL.
       - La sección "Aporte por proveedor" tiene su PROPIO estado en línea (<include> "estado_proveedores"),
         que solo oculta la lista de proveedores: el consolidado sigue visible mientras ese reporte carga o falla.
+      - Cada reporte tiene su botón "Descargar" junto al título: guarda en CSV lo que está en pantalla.
       - Las listas son RecyclerView con nestedScrollingEnabled="false" porque el desplazamiento lo
         hace el NestedScrollView.
 -->
@@ -80,6 +81,18 @@
                         android:layout_weight="1"
                         android:textAppearance="?attr/textAppearanceTitleMedium"
                         tools:text="Consolidado mensual 2026" />
+
+                    <!-- Descarga en CSV lo que está en pantalla (se habilita cuando el reporte tiene datos) -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_descargar_mensual"
+                        style="@style/Widget.Material3.Button.TextButton.Icon"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/espacio_s"
+                        android:contentDescription="@string/reportes_descargar_mensual_descripcion"
+                        android:enabled="false"
+                        android:text="@string/reportes_descargar"
+                        app:icon="@drawable/ic_descargar" />
 
                 </LinearLayout>
 
@@ -335,6 +348,18 @@
                         android:layout_weight="1"
                         android:text="@string/reportes_proveedores_titulo"
                         android:textAppearance="?attr/textAppearanceTitleMedium" />
+
+                    <!-- Descarga en CSV lo que está en pantalla (se habilita cuando el reporte tiene datos) -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_descargar_proveedores"
+                        style="@style/Widget.Material3.Button.TextButton.Icon"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/espacio_s"
+                        android:contentDescription="@string/reportes_descargar_proveedores_descripcion"
+                        android:enabled="false"
+                        android:text="@string/reportes_descargar"
+                        app:icon="@drawable/ic_descargar" />
 
                 </LinearLayout>
 

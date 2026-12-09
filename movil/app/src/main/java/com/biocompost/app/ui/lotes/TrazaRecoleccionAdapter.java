@@ -56,7 +56,7 @@ public class TrazaRecoleccionAdapter
         Context contexto = b.getRoot().getContext();
 
         b.txtProveedor.setText(texto(recoleccion.proveedor));
-        // "Plaza mercado · Cali": Formatos.etiqueta convierte el código PLAZA_MERCADO en texto legible
+        // "Plaza de mercado · Cali": Formatos.etiqueta convierte el código PLAZA_MERCADO en texto legible
         b.txtOrigen.setText(contexto.getString(R.string.traza_proveedor_origen,
                 Formatos.etiqueta(recoleccion.tipoProveedor), texto(recoleccion.municipio)));
         // "15/10/2026 · Frutas" (la fecha puede llegar con hora; Formatos.fecha toma solo el día)

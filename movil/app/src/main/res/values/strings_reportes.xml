@@ -45,4 +45,18 @@
     <string name="reporte_proveedor_aprovechados">Aprovechado</string>
     <string name="reporte_proveedor_rechazados">Rechazado</string>
 
+    <!-- ===== Descargar cada reporte en CSV (los mismos archivos que descarga la página web) ===== -->
+    <string name="reportes_descargar">Descargar</string>
+    <string name="reportes_descargar_mensual_descripcion">Descargar el consolidado mensual en un archivo CSV</string>
+    <string name="reportes_descargar_proveedores_descripcion">Descargar el aporte por proveedor del rango elegido en un archivo CSV</string>
+    <string name="reportes_descarga_sin_datos">No hay datos para descargar</string>
+    <!-- Android 10+: el archivo queda directo en la carpeta Descargas -->
+    <string name="reportes_descarga_guardada_descargas">Reporte guardado en Descargas</string>
+    <!-- Android 7-9: el archivo queda donde el usuario eligió en "Guardar como" -->
+    <string name="reportes_descarga_guardada">Reporte guardado</string>
+    <string name="reportes_descarga_abrir">Abrir</string>
+    <string name="reportes_descarga_error">No se pudo guardar el reporte. Inténtalo de nuevo.</string>
+    <string name="reportes_descarga_sin_app_abrir">No hay una aplicación para abrir archivos CSV</string>
+    <string name="reportes_descarga_sin_selector">Este celular no tiene una aplicación para elegir dónde guardar el archivo</string>
+
 </resources>

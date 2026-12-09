@@ -25,7 +25,7 @@ import java.util.TimeZone;
  *   Formatos.porcentaje(34.8)               -> "34,8 %"
  *   Formatos.mes("2026-10")                 -> "oct 2026"
  *   Formatos.etiquetaFase("TERMOFILICA")    -> "Termofílica"
- *   Formatos.etiqueta("PLAZA_MERCADO")      -> "Plaza mercado"
+ *   Formatos.etiqueta("PLAZA_MERCADO")      -> "Plaza de mercado"
  */
 public final class Formatos {
 
@@ -38,7 +38,7 @@ public final class Formatos {
             "ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"
     };
 
-    /** Códigos cuyo texto lleva tilde (el resto se arma automáticamente en etiqueta()). */
+    /** Códigos cuyo texto lleva tilde o palabras extra (el resto se arma automáticamente en etiqueta()). */
     private static final Map<String, String> ETIQUETAS_CON_TILDE = new HashMap<>();
 
     static {
@@ -49,6 +49,8 @@ public final class Formatos {
         ETIQUETAS_CON_TILDE.put("FINALIZADA", "Finalizada");
         ETIQUETAS_CON_TILDE.put("ESTIERCOL", "Estiércol");
         ETIQUETAS_CON_TILDE.put("ESTANDAR", "Estándar");
+        // Igual que la página web (ETIQUETAS en frontend/js/ui.js), con "de" en medio
+        ETIQUETAS_CON_TILDE.put("PLAZA_MERCADO", "Plaza de mercado");
     }
 
     private Formatos() {
@@ -172,7 +174,7 @@ public final class Formatos {
 
     /**
      * Convierte un código de la base de datos en texto legible:
-     * "PLAZA_MERCADO" -> "Plaza mercado", "FRUTAS" -> "Frutas", "ESTIERCOL" -> "Estiércol".
+     * "PLAZA_MERCADO" -> "Plaza de mercado", "FRUTAS" -> "Frutas", "ESTIERCOL" -> "Estiércol".
      */
     public static String etiqueta(String codigo) {
         if (esVacio(codigo)) {

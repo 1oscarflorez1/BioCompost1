@@ -135,7 +135,7 @@ public class FormatosTest {
 
     @Test
     public void etiqueta() {
-        assertEquals("Plaza mercado", Formatos.etiqueta("PLAZA_MERCADO"));
+        assertEquals("Plaza de mercado", Formatos.etiqueta("PLAZA_MERCADO"));
         assertEquals("Frutas", Formatos.etiqueta("FRUTAS"));
         assertEquals("Estiércol", Formatos.etiqueta("ESTIERCOL"));
         assertEquals("Estándar", Formatos.etiqueta("ESTANDAR"));
